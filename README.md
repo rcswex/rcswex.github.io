@@ -1,6 +1,7 @@
 # 陈文戈 · 网页作品
 主页：https://rcswex.github.io/
 
+- 字素编舞器 v2.2.0：`/choreographer/`
 - HEXCLOCK · 进制时钟：`/hexclock/`
 - PSACLOCK · 北落师门历：`/psaclock/`
 - TRISCLOCK · 宇宙标准时：`/trisclock/`
@@ -10,6 +11,10 @@
 钢琴为浏览器内运行的静态版本，保留十个风格预设、音集研究、自由织体、拟人化和智能踏板，无需登录或外接 MIDI 设备。
 
 ## 维护
+字素编舞器为静态网页，默认数学单核无需服务端。用户主动连接个人API时，服务必须支持来自 `https://rcswex.github.io` 的跨域请求；密钥仅驻留当前会话，不提供共享密钥或本站代理。作品通过工程文件保存，本机恢复不等于云同步。
+
+从研究包同步字素编舞器：`python scripts/sync-choreographer.py --source 研究包目录 --report-dir 研究包目录/临时文件/网站发布`。仅发布运行所需32个文件；网站指南调整入口和历史说明，核心算法保留原字节。不要上传研究过程、个人作品、桌面二进制或整个研究包。
+
 需要 Node.js >= 22.13。安装依赖后执行：
 ```
 npm ci

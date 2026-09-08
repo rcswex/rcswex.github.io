@@ -1,0 +1,2 @@
+# Keep the reviewed static application byte-identical across platforms.
+choreographer/** -text
