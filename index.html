@@ -1,7 +1,35 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="陈文戈的网页作品：HEXCLOCK、PSACLOCK、TRISCLOCK，以及陈氏自然音集实时作曲工作台。">
+<title>陈文戈 · 作品索引</title>
+<style>
+:root{color-scheme:dark;--bg:#10141a;--ink:#e8edf4;--muted:#9aa9bb;--line:#303a47;--accent:#edc47d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(880px,100%);margin:0 auto;padding:72px 32px 36px}header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:30px}
+h1{margin:0;font-size:30px;font-weight:500;letter-spacing:.12em}header span{color:var(--muted);font-size:14px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}li{border-bottom:1px solid var(--line)}
+a{display:grid;grid-template-columns:38px minmax(0,1fr) 24px;gap:16px;padding:30px 8px;text-decoration:none;color:inherit;align-items:start;border-radius:4px}
+a:hover{background:#19212b}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.number{font:13px/1.8 Consolas,monospace;color:var(--muted)}h2{font-size:20px;line-height:1.6;font-weight:500;margin:0;color:var(--accent)}
+p{font-size:15px;line-height:1.9;color:var(--muted);margin:8px 0 0}.arrow{color:var(--muted);font-size:21px;line-height:1.6}
+footer{padding-top:28px;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:560px){main{padding:38px 20px 28px}header{padding-bottom:24px}h1{font-size:25px}a{grid-template-columns:26px minmax(0,1fr) 16px;gap:10px;padding:25px 2px}h2{font-size:18px}p{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){a{transition:background .15s}}
+</style>
+</head>
 <body>
-<p>This site is under construction.</p>
-<p>该站点尚未开放。</p>
+<main>
+<header><h1>陈文戈</h1><span>作品索引</span></header>
+<ol aria-label="网页作品">
+<li><a href="./hexclock/"><span class="number">01</span><div><h2>HEXCLOCK · 进制时钟</h2><p>在 2–36 进制之间切换，观察日期与时间的另一种写法。</p></div><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="./psaclock/"><span class="number">02</span><div><h2>PSACLOCK · 北落师门历</h2><p>七曜、月序与岁段构成的时间系统，支持日期预览与时间换算。</p></div><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="./trisclock/"><span class="number">03</span><div><h2>TRISCLOCK · 宇宙标准时</h2><p>按纪元分段映射时间，支持穿越预览与地球时换算。</p></div><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="./diatonic/"><span class="number">04</span><div><h2>陈氏自然音集 · 实时作曲工作台</h2><p>从音集出发，让钢琴持续生成。十种风格、自由织体与智能踏板，可实时调整。</p></div><span class="arrow" aria-hidden="true">↗</span></a></li>
+</ol>
+<footer>© 2026 陈文戈 + ChatGPT</footer>
+</main>
 </body>
 </html>

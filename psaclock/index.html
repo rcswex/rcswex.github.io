@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSACLOCK · 北落师门历</title>
+<style>
+    :root{
+        --ink:#060a12;          /* 玄墨 */
+        --sea:#0a1626;          /* 海渊 */
+        --gold:#c9a86a;         /* 缃金 */
+        --gold-hi:#ead9ae;      /* 缣素 */
+        --cinnabar:#c2453a;     /* 朱砂 */
+        --dim:#8fa2bd;          /* 黛蓝 */
+        --faint:#5d6f8a;
+        --hair:rgba(201,168,106,.22);
+        /* 岁段主题（默认：启年 · 北落师门 星蓝白） */
+        --ac1:#dce9ff; --ac2:#ffffff; --ac3:#7fa3d8; --halo:#16283f;
+        --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+        --num:"Iowan Old Style","Palatino Linotype","Palatino","Georgia",serif;
+    }
+    body.seg-po { --ac1:#ffdcbd; --ac2:#ffc08a; --ac3:#c9713f; --halo:#38200f; }   /* 魄年 · 参宿四 烬红 */
+    body.seg-shu{ --ac1:#e8daff; --ac2:#d0b6ff; --ac3:#8f74d4; --halo:#241a44; }   /* 枢年 · 天枢 紫微 */
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ background:var(--ink); }
+    body{
+        color:var(--dim); font-family:var(--serif);
+        min-height:100vh; overflow-x:hidden;
+        display:flex; flex-direction:column; align-items:center;
+    }
+
+    /* ============ 天穹 · 海面 ============ */
+    #sky{ position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:linear-gradient(180deg,#04070e 0%, var(--ink) 46%, #0b1422 82%, var(--sea) 100%); }
+    #halo{ position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:radial-gradient(ellipse 70% 45% at 50% 30%, var(--halo) 0%, transparent 65%);
+        opacity:.5; animation:breathe 9s ease-in-out infinite; transition:background 1.2s; }
+    @keyframes breathe{ 0%,100%{opacity:.34} 50%{opacity:.62} }
+    #stars{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+    .st{ position:absolute; border-radius:50%; background:#cfe0f5; animation:twk linear infinite; }
+    @keyframes twk{ 0%,100%{opacity:.15} 50%{opacity:.75} }
+
+    #sea{ position:fixed; left:0; right:0; bottom:0; height:15vh; z-index:0; pointer-events:none;
+        background:linear-gradient(180deg, rgba(10,22,38,0) 0%, rgba(9,20,36,.85) 30%, #060d18 100%); }
+    #horizon{ position:fixed; left:0; right:0; bottom:15vh; height:1px; z-index:0; pointer-events:none;
+        background:linear-gradient(90deg, transparent, rgba(201,168,106,.34) 30%, rgba(201,168,106,.34) 70%, transparent); }
+
+    #fomal{ position:fixed; right:13%; bottom:calc(15vh + 64px); width:7px; height:7px; z-index:0; pointer-events:none;
+        border-radius:50%; background:#fff;
+        box-shadow:0 0 10px 3px rgba(220,233,255,.95), 0 0 34px 10px rgba(150,185,240,.5);
+        animation:fbreathe 7s ease-in-out infinite; }
+    #fomal::before,#fomal::after{ content:""; position:absolute; left:50%; top:50%; background:linear-gradient(180deg,transparent,rgba(230,240,255,.85),transparent); }
+    #fomal::before{ width:1px; height:46px; transform:translate(-50%,-50%); }
+    #fomal::after { width:34px; height:1px; transform:translate(-50%,-50%); }
+    @keyframes fbreathe{ 0%,100%{filter:brightness(.8)} 50%{filter:brightness(1.25)} }
+    #fomalTag{ position:fixed; right:calc(13% + 18px); bottom:calc(15vh + 34px); z-index:0; pointer-events:none;
+        writing-mode:vertical-rl; font-size:11px; letter-spacing:.5em; color:rgba(201,168,106,.55); }
+    #reflect{ position:fixed; right:calc(13% + 3px); bottom:2vh; width:1px; height:11vh; z-index:0; pointer-events:none;
+        background:linear-gradient(180deg, rgba(210,228,255,.55), transparent); filter:blur(1.4px);
+        animation:shimmer 5s ease-in-out infinite; }
+    @keyframes shimmer{ 0%,100%{opacity:.35; transform:scaleY(1)} 50%{opacity:.7; transform:scaleY(1.06)} }
+
+    /* 北斗七星（当日曜星高亮） */
+    #dipper{ position:fixed; top:5%; left:4%; width:clamp(140px,22vw,230px); z-index:0; pointer-events:none; opacity:.85; }
+    #dipper line{ stroke:rgba(160,185,220,.22); stroke-width:1; }
+    #dipper circle{ fill:#b9cce8; opacity:.55; }
+    #dipper circle.on{ fill:var(--ac2); opacity:1; filter:drop-shadow(0 0 5px var(--ac1)); }
+    #dipper text{ fill:var(--gold); font-size:11px; font-family:var(--serif); letter-spacing:.18em; opacity:.9; }
+    #dipRing{ fill:none; stroke:var(--gold); stroke-width:.7; opacity:.6; }
+
+    /* ============ 主体 ============ */
+    #wrap{ position:relative; z-index:2; width:min(880px,94vw); padding:clamp(20px,4vh,44px) 0 22vh;
+        display:flex; flex-direction:column; align-items:center; }
+
+    header{ text-align:center; margin-bottom:clamp(18px,3.4vh,34px); }
+    #titleRow{ display:flex; align-items:center; justify-content:center; gap:16px; }
+    h1{ font-size:clamp(26px,5.4vw,40px); font-weight:600; letter-spacing:.34em; margin-right:-.34em;
+        color:var(--gold-hi); text-shadow:0 0 22px rgba(201,168,106,.25); }
+    #seal{ width:40px; height:40px; background:var(--cinnabar); color:#f3e6cf; border-radius:3px;
+        display:grid; grid-template-columns:1fr 1fr; place-items:center; font-size:13px; line-height:1;
+        font-family:"Kaiti SC","KaiTi",var(--serif); box-shadow:0 0 0 1px rgba(194,69,58,.35), inset 0 0 6px rgba(0,0,0,.28);
+        transform:rotate(-2deg); }
+    #sub{ margin-top:8px; font-size:12px; letter-spacing:.42em; margin-right:-.42em; color:var(--faint); }
+    #tagline{ margin-top:6px; font-size:13px; letter-spacing:.3em; margin-right:-.3em; color:var(--gold); opacity:.85; }
+
+    /* 主刻盘 */
+    #panel{ position:relative; width:100%; text-align:center;
+        padding:clamp(20px,3.6vh,36px) clamp(14px,4vw,40px);
+        background:linear-gradient(180deg, rgba(13,21,36,.42), rgba(9,15,27,.55));
+        border:1px solid var(--hair); backdrop-filter:blur(2px); }
+    .cnr{ position:absolute; width:14px; height:14px; border-color:var(--gold); border-style:solid; opacity:.8; }
+    .cnr.tl{ top:-1px; left:-1px; border-width:1.5px 0 0 1.5px; }
+    .cnr.tr{ top:-1px; right:-1px; border-width:1.5px 1.5px 0 0; }
+    .cnr.bl{ bottom:-1px; left:-1px; border-width:0 0 1.5px 1.5px; }
+    .cnr.br{ bottom:-1px; right:-1px; border-width:0 1.5px 1.5px 0; }
+
+    #ringDeco{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:-1;
+        width:min(520px,86%); opacity:.16; }
+    #ringDeco circle{ fill:none; stroke:var(--gold); }
+    #ringDeco .tick{ stroke:var(--gold); stroke-width:1; }
+
+    #lineXun{ font-size:clamp(14px,2.6vw,18px); letter-spacing:.14em; color:var(--dim); }
+    #lineXun b{ color:var(--gold-hi); font-weight:600; font-family:var(--num); }
+    .chip{ display:inline-block; vertical-align:2px; margin-left:10px; padding:2px 9px; font-size:11px; letter-spacing:.2em;
+        color:var(--gold); border:1px solid var(--hair); border-radius:2px; }
+    .chip.red{ color:var(--cinnabar); border-color:rgba(194,69,58,.4); }
+
+    #lineDate{ margin-top:10px; font-size:clamp(21px,5.4vw,32px); letter-spacing:.1em; color:#cdd9ec; }
+    #lineDate b{ font-family:var(--num); font-weight:600; color:var(--ac1); }
+    .wv{ color:var(--gold); padding:0 .28em; font-weight:400; }
+    .dv{ color:var(--cinnabar); padding:0 .3em; font-weight:600; text-shadow:0 0 10px rgba(194,69,58,.45); }
+
+    #tick{ margin-top:clamp(8px,1.6vh,16px); display:flex; justify-content:center; align-items:baseline;
+        font-family:var(--num); font-weight:600; line-height:1;
+        font-size:clamp(46px,11.5vw,100px); }
+    .tn{ display:inline-flex; color:transparent;
+        background:linear-gradient(105deg,var(--ac3),var(--ac1),var(--ac2),var(--ac1),var(--ac3));
+        background-size:280% 100%; -webkit-background-clip:text; background-clip:text;
+        animation:flow 18s linear infinite;
+        filter:drop-shadow(0 0 .16em rgba(127,163,216,.35)); }
+    body.seg-po .tn{ filter:drop-shadow(0 0 .16em rgba(201,113,63,.4)); }
+    body.seg-shu .tn{ filter:drop-shadow(0 0 .16em rgba(143,116,212,.4)); }
+    @keyframes flow{ to{ background-position:280% 0; } }
+    .tn b{ display:inline-block; width:.6em; text-align:center; font-weight:600; }
+    .tu{ font-size:.34em; color:var(--gold); padding:0 .16em 0 .1em; font-family:var(--serif); transform:translateY(-.18em); }
+
+    #inscribe{ margin-top:clamp(12px,2vh,20px); display:inline-block; max-width:100%;
+        padding:7px 14px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+        font-size:clamp(10.5px,1.9vw,13px); letter-spacing:.06em; color:var(--faint);
+        cursor:pointer; transition:color .3s; white-space:nowrap; overflow-x:auto; scrollbar-width:none; }
+    #inscribe:hover{ color:var(--gold); }
+    #copied{ margin-left:8px; color:var(--gold); opacity:0; transition:opacity .4s; font-size:11px; }
+    #earthLine{ margin-top:10px; font-size:clamp(12px,2.2vw,14px); color:var(--faint); letter-spacing:.06em; }
+    #earthLine b{ color:var(--dim); font-weight:500; font-family:var(--num); }
+
+    /* ============ 航程带 ============ */
+    .stripBlock{ width:min(680px,100%); margin-top:clamp(20px,3.4vh,30px); }
+    .stripLbl{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;
+        font-size:12px; letter-spacing:.24em; color:var(--faint); }
+    .stripLbl .rt{ letter-spacing:.08em; font-family:var(--num); color:var(--dim); }
+    .strip{ position:relative; display:flex; height:34px; border:1px solid var(--hair); background:rgba(8,14,25,.5); }
+    .vc{ flex:1; display:grid; place-items:center; font-size:14px; color:#7a8ca6;
+        border-right:1px solid rgba(201,168,106,.12); transition:background .5s,color .5s; }
+    .vc:last-child{ border-right:none; }
+    .vc.on{ color:var(--gold-hi); background:linear-gradient(180deg, rgba(201,168,106,.14), rgba(201,168,106,.04)); }
+    .xseg{ display:grid; place-items:center; font-size:11px; letter-spacing:.2em; color:#7a8ca6;
+        border-right:1px solid rgba(201,168,106,.12); transition:background .5s,color .5s; }
+    .xseg:last-child{ border-right:none; }
+    .xseg.on{ color:var(--gold-hi); background:linear-gradient(180deg, rgba(201,168,106,.14), rgba(201,168,106,.04)); }
+    .mark{ position:absolute; top:-5px; bottom:-5px; width:1.5px; background:var(--ac2);
+        box-shadow:0 0 7px var(--ac1); transition:left .5s; }
+    .mark::before{ content:""; position:absolute; top:-4px; left:50%; transform:translateX(-50%) rotate(45deg);
+        width:6px; height:6px; background:var(--ac2); box-shadow:0 0 6px var(--ac1); }
+
+    /* ============ 三卡 ============ */
+    #cards{ width:100%; margin-top:clamp(22px,3.6vh,32px); display:grid; gap:14px;
+        grid-template-columns:repeat(3,1fr); }
+    .card{ position:relative; padding:18px 18px 16px; border:1px solid var(--hair);
+        background:linear-gradient(180deg, rgba(13,21,36,.36), rgba(9,15,27,.5)); }
+    .card .k{ font-size:11px; letter-spacing:.4em; color:var(--faint); }
+    .card .big{ margin-top:8px; font-size:clamp(22px,4vw,27px); color:var(--gold-hi); letter-spacing:.14em; }
+    .card .big span{ font-size:.6em; color:var(--gold); letter-spacing:.2em; margin-left:8px; }
+    .card .quote{ margin-top:8px; font-size:13px; line-height:1.8; color:var(--dim); letter-spacing:.06em; }
+    .card .fine{ margin-top:10px; padding-top:8px; border-top:1px dashed rgba(201,168,106,.18);
+        font-size:11.5px; line-height:2; color:var(--faint); letter-spacing:.05em; }
+    .card .fine b{ color:var(--dim); font-weight:500; font-family:var(--num); }
+
+    /* ============ 操作 ============ */
+    #ctrl{ margin-top:clamp(24px,4vh,36px); display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; }
+    input[type=datetime-local], input[type=text]{
+        background:rgba(6,10,18,.8); color:#c8d4e8; border:1px solid rgba(201,168,106,.3);
+        padding:9px 11px; font-size:14px; font-family:var(--num); border-radius:2px; color-scheme:dark; }
+    input[type=text]::placeholder{ color:#54647e; }
+    button{ background:transparent; color:var(--gold); border:1px solid rgba(201,168,106,.45);
+        padding:9px 18px; font-size:14px; letter-spacing:.2em; font-family:var(--serif);
+        border-radius:2px; cursor:pointer; transition:all .3s; }
+    button:hover{ background:rgba(201,168,106,.12); color:var(--gold-hi); }
+    button:focus-visible, input:focus-visible, #extLbl:focus-within{ outline:1.5px solid var(--gold); outline-offset:2px; }
+    #extLbl{ display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.16em;
+        color:var(--faint); cursor:pointer; border:1px solid var(--hair); padding:9px 14px; border-radius:2px;
+        transition:color .3s,border-color .3s; user-select:none; }
+    #extLbl.on{ color:var(--gold); border-color:rgba(201,168,106,.5); }
+    #ext{ appearance:none; width:26px; height:12px; border:1px solid rgba(201,168,106,.5); border-radius:8px;
+        position:relative; cursor:pointer; background:transparent; }
+    #ext::after{ content:""; position:absolute; top:1px; left:1px; width:8px; height:8px; border-radius:50%;
+        background:var(--faint); transition:all .3s; }
+    #ext:checked::after{ left:15px; background:var(--gold-hi); box-shadow:0 0 5px var(--gold); }
+
+    #convRow{ margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; }
+    #convOut{ width:min(680px,100%); text-align:center; font-size:13px; line-height:2; color:var(--ac1);
+        letter-spacing:.04em; min-height:1em; }
+    #convOut .err{ color:var(--cinnabar); }
+    #convOut .eo{ color:var(--dim); }
+
+    #legend{ margin-top:clamp(22px,3.6vh,32px); font-size:11.5px; line-height:2.1; text-align:center;
+        color:#4c5c75; letter-spacing:.08em; max-width:640px; }
+    #legend .g{ color:var(--gold); } #legend .r{ color:var(--cinnabar); }
+
+    @media (max-width:640px){
+        #cards{ grid-template-columns:1fr; }
+        #dipper{ opacity:.5; top:2%; }
+        #fomal{ right:9%; } #fomalTag{ right:calc(9% + 16px); } #reflect{ right:calc(9% + 3px); }
+    }
+    @media (prefers-reduced-motion:reduce){
+        *{ animation:none !important; transition:none !important; }
+    }
+</style>
+</head>
+<body class="seg-qi">
+<div id="sky"></div><div id="halo"></div><div id="stars"></div>
+<svg id="dipper" viewBox="0 0 220 132" aria-hidden="true">
+    <line x1="34" y1="26" x2="30" y2="60"/><line x1="30" y1="60" x2="62" y2="72"/>
+    <line x1="62" y1="72" x2="86" y2="54"/><line x1="86" y1="54" x2="34" y2="26"/>
+    <line x1="86" y1="54" x2="116" y2="60"/><line x1="116" y1="60" x2="146" y2="72"/>
+    <line x1="146" y1="72" x2="178" y2="90"/>
+    <circle id="dp0" cx="34" cy="26" r="2.4"/><circle id="dp1" cx="30" cy="60" r="2.2"/>
+    <circle id="dp2" cx="62" cy="72" r="2.1"/><circle id="dp3" cx="86" cy="54" r="1.9"/>
+    <circle id="dp4" cx="116" cy="60" r="2.3"/><circle id="dp5" cx="146" cy="72" r="2.2"/>
+    <circle id="dp6" cx="178" cy="90" r="2.3"/>
+    <circle id="dipRing" cx="34" cy="26" r="7"/>
+    <text id="dipTag" x="0" y="0"></text>
+</svg>
+<div id="horizon"></div><div id="sea"></div>
+<div id="fomal"></div><div id="fomalTag">北落师门 · α PsA</div><div id="reflect"></div>
+
+<div id="wrap">
+<header>
+    <div id="titleRow">
+        <h1>北落师门历</h1>
+        <div id="seal" aria-hidden="true"><span>师</span><span>北</span><span>门</span><span>落</span></div>
+    </div>
+    <div id="sub">α PISCIS AUSTRINI · PSACLOCK v1.0</div>
+    <div id="tagline">斗柄指月 · 七曜轮值 · 北极恒定</div>
+</header>
+
+<div id="panel">
+    <i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>
+    <svg id="ringDeco" viewBox="0 0 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <circle cx="100" cy="100" r="96" stroke-width=".6"/>
+        <circle cx="100" cy="100" r="88" stroke-width=".35"/>
+        <g id="ringTicks"></g>
+    </svg>
+    <div id="lineXun"></div>
+    <div id="lineDate"></div>
+    <div id="tick" aria-live="off">
+        <span class="tn" id="tHH"></span><span class="tu">h</span><span class="tn" id="tMM"></span><span class="tu">m</span><span class="tn" id="tSS"></span><span class="tu">s</span>
+    </div>
+    <div><span id="inscribe" title="点按誊录全式"></span><span id="copied">已誊录</span></div>
+    <div id="earthLine"></div>
+</div>
+
+<div class="stripBlock">
+    <div class="stripLbl"><span>年航 · 黄经十二段</span><span class="rt" id="lonLbl"></span></div>
+    <div class="strip" id="voy"></div>
+</div>
+<div class="stripBlock">
+    <div class="stripLbl"><span>汛程 · 三十年大周</span><span class="rt" id="xunLbl"></span></div>
+    <div class="strip" id="xstrip"></div>
+</div>
+
+<div id="cards">
+    <div class="card">
+        <div class="k">月 令</div>
+        <div class="big" id="cMonth"></div>
+        <div class="quote" id="cMonthQ"></div>
+        <div class="fine" id="cMonthF"></div>
+    </div>
+    <div class="card">
+        <div class="k">岁 段</div>
+        <div class="big" id="cSeg"></div>
+        <div class="quote" id="cSegQ"></div>
+        <div class="fine" id="cSegF"></div>
+    </div>
+    <div class="card">
+        <div class="k">星 历</div>
+        <div class="big" id="cYao"></div>
+        <div class="quote" id="cYaoQ"></div>
+        <div class="fine" id="cAstroF"></div>
+    </div>
+</div>
+
+<div id="ctrl">
+    <input id="pick" type="datetime-local" step="1" aria-label="选择地球时刻（按北卡时间解读）">
+    <button id="go">穿越预览</button>
+    <button id="now">回到此刻</button>
+    <label id="extLbl"><input type="checkbox" id="ext">延伸制 24h–27h</label>
+</div>
+<div id="convRow">
+    <input id="tin" type="text" size="26" placeholder="1378汛1年1月1日 21h02m05s" aria-label="北落师门历记法">
+    <button id="conv">转地球时</button>
+</div>
+<div id="convOut"></div>
+
+<div id="legend">
+    <span class="g">～</span> 同构嵌套 · <span class="r">∻</span> 双系交汇 ── 换算输入按北卡时间（EST/EDT）解读，年＝汛内年序 1–30<br>
+    月界依太阳视黄经自纪元原点每 30° 为一月，岁实即回归年，大小月 29–32 日自然生成（闰周篇定案前之施行制）<br>
+    昼始 0h00 ＝ 北卡罗来纳 08:00 · 日长恒 24h（北极星恒定原点）· 延伸制为记法换写，不移日界<br>
+    依《北落师门历 · 记法总则》《记法细则》v1.0
+</div>
+</div>
+
+<script>
+'use strict';
+/* ================= 引擎（经 node 测试验证） ================= */
+const DAY = 86400000;
+const EPOCH = Date.UTC(2026, 6, 2, 12, 0, 0);   /* 大3年1月1日 0h00 = 2026-07-02 08:00 EDT */
+const TROP = 365.24219;
+function jdOf(ms){ return ms / 86400000 + 2440587.5; }
+function sunLon(ms){
+    const T = (jdOf(ms) - 2451545.0) / 36525;
+    const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+    const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+            + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+            + 0.000289 * Math.sin(3 * M);
+    const om = (125.04 - 1934.136 * T) * Math.PI / 180;
+    const lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om);
+    return ((lam % 360) + 360) % 360;
+}
+const LAM0 = sunLon(EPOCH);
+const relLon = ms => ((sunLon(ms) - LAM0) % 360 + 360) % 360;
+function totalDeg(ms){
+    const approx = (ms - EPOCH) / DAY / TROP * 360;
+    const r = relLon(ms);
+    return Math.round((approx - r) / 360) * 360 + r;
+}
+const dayIndex = ms => Math.floor((ms - EPOCH) / DAY);
+const dayStart = D => EPOCH + D * DAY;
+const monthIdxOfDay = D => Math.floor(relLon(dayStart(D)) / 30);
+const yearOfDay = D => Math.floor(totalDeg(dayStart(D)) / 360);
+
+const _ctx = new Map();
+function ctxOf(D){
+    if (_ctx.has(D)) return _ctx.get(D);
+    if (_ctx.size > 512) _ctx.clear();
+    const m = monthIdxOfDay(D);
+    let first = D; while (monthIdxOfDay(first - 1) === m && yearOfDay(first - 1) === yearOfDay(D)) first--;
+    let last = D;  while (monthIdxOfDay(last + 1) === m && yearOfDay(last + 1) === yearOfDay(D)) last++;
+    const N = yearOfDay(D);
+    const c = { D, month: m + 1, dom: D - first + 1, mlen: last - first + 1,
+                N, r: ((N % 30) + 30) % 30, w: ((D % 7) + 7) % 7, xun: 1378 + Math.floor(N / 30) };
+    _ctx.set(D, c); return c;
+}
+function segInfo(r){
+    if (r <= 2)  return { tag:'大 3 年',  name:'启年', ji:'艏纪 · 兼上一汛之艉纪', idx:r+1,  len:3,  star:'北落师门', note:'军门初开，大周之枢接', cls:'seg-qi' };
+    if (r <= 13) return { tag:'小 11 年', name:'魄年', ji:'舷纪 · 前段',           idx:r-2,  len:11, star:'参宿四',   note:'红巨将逝，长周期变光为锚', cls:'seg-po' };
+    if (r <= 18) return { tag:'大 5 年',  name:'枢年', ji:'舷纪 · 中段',           idx:r-13, len:5,  star:'天枢',     note:'斗柄第一，取 pivot 转轴之义', cls:'seg-shu' };
+    return         { tag:'小 11 年', name:'魄年', ji:'舷纪 · 后段',           idx:r-18, len:11, star:'参宿四',   note:'红巨将逝，长周期变光为锚', cls:'seg-po' };
+}
+const YAO = ['天枢','天璇','天玑','天权','玉衡','开阳','摇光'];
+const MONTHS = [
+    ['艏月','寅','解缆启航'],       ['帆月','卯','风正帆满，扬帆而行'],
+    ['樯月','辰','满帆全樯，御风疾行'],['澜月','巳','驶入深水，波澜渐起'],
+    ['潮月','午','日在中天，潮至满盈'],['伏月','未','风息帆垂，滞航伏流'],
+    ['舵月','申','暑退风转，转舵回航'],['洄月','酉','逆流回旋，昼夜复均'],
+    ['汐月','戌','暮潮渐退，寒意如汐'],['岸月','亥','远岸初现'],
+    ['泊月','子','抛锚系缆，日短夜长'],['艉月','丑','靠岸归港'],
+];
+const pad2 = n => String(n).padStart(2, '0');
+function notate(ms, ext){
+    let D = dayIndex(ms);
+    let tod = ms - dayStart(D);
+    let extended = false;
+    if (ext && tod < 3 * 3600000){ D -= 1; tod += 24 * 3600000; extended = true; }
+    const c = ctxOf(D), s = segInfo(c.r);
+    const h = Math.floor(tod / 3600000), mi = Math.floor(tod / 60000) % 60, se = Math.floor(tod / 1000) % 60;
+    return { c, s, h, mi, se, extended,
+        full:'北落师门历（α PsA）第 ' + c.xun + ' 汛 ～ ' + s.tag + ' ～ ' + c.month + ' 月 ' + c.dom + ' 日 ∻ ' + YAO[c.w] + '日 ～ ' + pad2(h) + 'h' + pad2(mi) + 'm' + pad2(se) + 's' };
+}
+function findCrossing(t){
+    let a = EPOCH + (t / 360 * TROP - 12) * DAY, b = EPOCH + (t / 360 * TROP + 12) * DAY, g = 0;
+    while (totalDeg(a) - t > 0 && g++ < 60) a -= 15 * DAY;
+    while (totalDeg(b) - t < 0 && g++ < 120) b += 15 * DAY;
+    for (let i = 0; i < 64; i++){ const m = (a + b) / 2; if (totalDeg(m) - t < 0) a = m; else b = m; }
+    return (a + b) / 2;
+}
+function psaToUtc(xun, y, m, d, h, mi, se){
+    if (!(y >= 1 && y <= 30)) return { err:'年须为汛内年序 1–30' };
+    if (!(m >= 1 && m <= 12)) return { err:'月须为 1–12' };
+    if (!(d >= 1)) return { err:'日须 ≥ 1' };
+    if (!(h >= 0 && h < 27)) return { err:'刻限 0h00 – 26h59（延伸制上界 27h00）' };
+    if (mi > 59 || se > 59) return { err:'分秒须为 0–59' };
+    const N = (xun - 1378) * 30 + (y - 1);
+    if (Math.abs(N) > 6000) return { err:'超出本钟推算范围（±200 汛）' };
+    const tY = findCrossing(N * 360);
+    let Dc = Math.floor((tY - EPOCH) / DAY) - 2, g = 0;
+    while (yearOfDay(Dc) !== N && g++ < 8) Dc++;
+    if (g >= 8) return { err:'定年失败' };
+    g = 0;
+    while ((monthIdxOfDay(Dc) !== m - 1 || yearOfDay(Dc) !== N) && g++ < 400) Dc++;
+    if (g >= 400) return { err:'定月失败' };
+    const target = Dc + (d - 1);
+    if (monthIdxOfDay(target) !== m - 1 || yearOfDay(target) !== N)
+        return { err:'该年 ' + m + ' 月仅 ' + ctxOf(Dc).mlen + ' 日' };
+    return { ms: dayStart(target) + ((h * 60 + mi) * 60 + se) * 1000 };
+}
+
+/* ================= 地球时（北卡 EST/EDT） ================= */
+const fmtNY = new Intl.DateTimeFormat('en-US', { timeZone:'America/New_York',
+    year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23', timeZoneName:'short' });
+function nyParts(ms){ const o = {}; for (const p of fmtNY.formatToParts(ms)) o[p.type] = p.value; return o; }
+function earthLine(ms){
+    const p = nyParts(ms), dst = p.timeZoneName === 'EDT';
+    return '地球公元 ' + (+p.year) + ' 年 ' + (+p.month) + ' 月 ' + (+p.day) + ' 日 '
+         + p.hour + ':' + p.minute + ':' + p.second + '（EST/EDT, ' + (dst ? 'DST' : 'STD') + '）';
+}
+function nyToUtc(y, mo, d, h, mi, s){
+    let g = Date.UTC(y, mo - 1, d, h, mi, s);
+    for (let i = 0; i < 2; i++){
+        const p = nyParts(g);
+        g += Date.UTC(y, mo - 1, d, h, mi, s) - Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    }
+    return g;
+}
+
+/* ================= 场景 ================= */
+const $ = id => document.getElementById(id);
+(function stars(){
+    const box = $('stars'); let html = '';
+    for (let i = 0; i < 110; i++){
+        const s = (Math.random() * 1.4 + .6).toFixed(2);
+        html += '<i class="st" style="left:' + (Math.random()*100).toFixed(2) + '%;top:' + (Math.random()*78).toFixed(2)
+             + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (2.6+Math.random()*5).toFixed(2)
+             + 's;animation-delay:-' + (Math.random()*6).toFixed(2) + 's"></i>';
+    }
+    box.innerHTML = html;
+})();
+(function ringTicks(){
+    const g = $('ringTicks'); let h = '';
+    for (let i = 0; i < 24; i++){
+        const a = i * 15 * Math.PI / 180, R = 96, r2 = i % 2 ? 93 : 90;
+        h += '<line class="tick" x1="' + (100 + R * Math.cos(a)).toFixed(1) + '" y1="' + (100 + R * Math.sin(a)).toFixed(1)
+           + '" x2="' + (100 + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (100 + r2 * Math.sin(a)).toFixed(1) + '"/>';
+    }
+    g.innerHTML = h;
+})();
+(function buildStrips(){
+    let v = '';
+    for (const m of MONTHS) v += '<div class="vc">' + m[0][0] + '</div>';
+    $('voy').innerHTML = v + '<div class="mark" id="voyMark"></div>';
+    const segs = [['启 · 三', 3], ['魄 · 十一', 11], ['枢 · 五', 5], ['魄 · 十一', 11]];
+    let x = '';
+    for (const s of segs) x += '<div class="xseg" style="flex:' + s[1] + '">' + s[0] + '</div>';
+    $('xstrip').innerHTML = x + '<div class="mark" id="xunMark"></div>';
+})();
+const DIP = [[34,26],[30,60],[62,72],[86,54],[116,60],[146,72],[178,90]];
+
+/* ================= 渲染 ================= */
+let previewMs = null, lastDayKey = null, lastW = -1, lastCls = '';
+function setDigits(el, n){
+    const s = pad2(n); let h = '';
+    for (const ch of s) h += '<b>' + ch + '</b>';
+    el.innerHTML = h;
+}
+function render(){
+    const ms = previewMs !== null ? previewMs : Date.now();
+    const ext = $('ext').checked;
+    const n = notate(ms, ext);
+    const c = n.c, s = n.s;
+
+    setDigits($('tHH'), n.h); setDigits($('tMM'), n.mi); setDigits($('tSS'), n.se);
+    $('earthLine').innerHTML = '<b>' + earthLine(ms) + '</b>';
+
+    const rel = relLon(ms);
+    $('lonLbl').textContent = 'λ − λ₀ ＝ ' + rel.toFixed(2) + '°';
+    $('voyMark').style.left = (rel / 360 * 100).toFixed(3) + '%';
+    const yearFrac = rel / 360;
+    $('xunMark').style.left = ((c.r + yearFrac) / 30 * 100).toFixed(3) + '%';
+    $('xunLbl').textContent = '第 ' + (c.r + 1) + ' / 30 年';
+
+    const dayKey = c.D + '|' + (previewMs !== null ? 'p' : 'l') + '|' + (ext ? 'e' : 's');
+    if (dayKey !== lastDayKey){
+        lastDayKey = dayKey;
+        $('lineXun').innerHTML = '第 <b>' + c.xun + '</b> 汛<span class="wv">～</span>' + s.tag + '<span class="wv">～</span>'
+            + (previewMs !== null ? '<span class="chip">预 览</span>' : '')
+            + (n.extended ? '<span class="chip red">延 伸</span>' : '');
+        $('lineDate').innerHTML = '<b>' + c.month + '</b> 月 <b>' + c.dom + '</b> 日<span class="dv">∻</span>'
+            + YAO[c.w] + '日<span class="wv">～</span>';
+        $('inscribe').textContent = n.full;
+
+        const M = MONTHS[c.month - 1];
+        $('cMonth').innerHTML = M[0] + '<span>斗柄指' + M[1] + '</span>';
+        $('cMonthQ').textContent = '「' + M[2] + '」';
+        $('cMonthF').innerHTML = '本月 <b>' + c.mlen + '</b> 日 · 今第 <b>' + c.dom + '</b> 日<br>黄经段 <b>'
+            + ((c.month - 1) * 30) + '° – ' + (c.month * 30) + '°</b>（自 λ₀ 起算）';
+
+        $('cSeg').innerHTML = s.name + '<span>' + s.tag + '</span>';
+        $('cSegQ').textContent = s.ji + ' · ' + s.note;
+        $('cSegF').innerHTML = '段内第 <b>' + s.idx + '</b> / ' + s.len + ' 年 · 汛内年序 <b>' + (c.r + 1) + '</b> / 30<br>锚星 · ' + s.star;
+
+        $('cYao').innerHTML = YAO[c.w] + '日<span>七曜第 ' + (c.w + 1) + ' 位</span>';
+        $('cYaoQ').textContent = '七曜以 7 日连滚，不因月界而重置——∻ 之所由。';
+        const cyc = Math.floor(c.N / 30), nextIdx = (Math.floor(cyc / 3) + 1) * 3;
+        const away = nextIdx * 30 - (c.N + yearFrac);
+        $('cAstroF').innerHTML = '纪元累日 <b>' + c.D + '</b> · 累年 <b>' + c.N + '</b><br>距下次昴正约 <b>'
+            + away.toFixed(1) + '</b> 年（第 ' + (1378 + nextIdx) + ' 汛首 · 泊月候验）';
+
+        if (lastW !== c.w){
+            if (lastW >= 0) $('dp' + lastW).classList.remove('on');
+            $('dp' + c.w).classList.add('on');
+            $('dipRing').setAttribute('cx', DIP[c.w][0]); $('dipRing').setAttribute('cy', DIP[c.w][1]);
+            const t = $('dipTag');
+            t.setAttribute('x', DIP[c.w][0] + 11); t.setAttribute('y', DIP[c.w][1] + 4);
+            t.textContent = YAO[c.w];
+            lastW = c.w;
+        }
+        if (lastCls !== s.cls){ document.body.className = s.cls; lastCls = s.cls; }
+
+        const vcs = document.querySelectorAll('.vc');
+        vcs.forEach((el, i) => el.classList.toggle('on', i === c.month - 1));
+        const segIdx = c.r <= 2 ? 0 : c.r <= 13 ? 1 : c.r <= 18 ? 2 : 3;
+        document.querySelectorAll('.xseg').forEach((el, i) => el.classList.toggle('on', i === segIdx));
+    }
+}
+
+/* ================= 操作 ================= */
+function setPickerNow(){
+    const p = nyParts(Date.now());
+    $('pick').value = p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':' + p.second;
+}
+$('go').onclick = () => {
+    const v = $('pick').value;
+    if (!v) return;
+    const m = v.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)(?::(\d+))?/);
+    if (!m) return;
+    previewMs = nyToUtc(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
+    lastDayKey = null; render();
+};
+$('now').onclick = () => { previewMs = null; lastDayKey = null; setPickerNow(); render(); };
+$('ext').onchange = () => { $('extLbl').classList.toggle('on', $('ext').checked); lastDayKey = null; render(); };
+$('inscribe').onclick = () => {
+    const t = $('inscribe').textContent;
+    const done = () => { $('copied').style.opacity = 1; setTimeout(() => $('copied').style.opacity = 0, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+    else done();
+};
+$('conv').onclick = () => {
+    const out = $('convOut'), sIn = $('tin').value.trim();
+    if (!sIn){ out.innerHTML = ''; return; }
+    const mx = sIn.match(/(\d+)\s*汛/), my = sIn.match(/(\d+)\s*年/);
+    const mm = sIn.match(/(\d+)\s*月/), md = sIn.match(/(\d+)\s*日/);
+    const mt = sIn.match(/(\d{1,2})\s*h\s*(\d{1,2})\s*m\s*(\d{1,2})\s*s?/i);
+    if (!mm || !md){ out.innerHTML = '<span class="err">至少需含「月」与「日」，如：1378汛1年1月1日 21h02m05s</span>'; return; }
+    const curXun = ctxOf(dayIndex(previewMs !== null ? previewMs : Date.now())).xun;
+    const r = psaToUtc(mx ? +mx[1] : curXun, my ? +my[1] : 1, +mm[1], +md[1],
+                       mt ? +mt[1] : 0, mt ? +mt[2] : 0, mt ? +mt[3] : 0);
+    if (r.err){ out.innerHTML = '<span class="err">' + r.err + '</span>'; return; }
+    const back = notate(r.ms, false);
+    out.innerHTML = back.full + '<br><span class="eo">' + earthLine(r.ms) + '</span>';
+};
+$('tin').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('conv').click(); });
+
+setPickerNow();
+render();
+setInterval(render, 250);
+</script>
+</body>
+</html>

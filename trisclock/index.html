@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>TRISCLOCK · 宇宙标准时</title>
+<style>
+    :root {
+        --era-c1:#8A2BE2; --era-c2:#C86BFF; --era-c3:#4B0FA8;
+        --flow:8s; --breathe:6s;
+    }
+    * { box-sizing:border-box; }
+    body {
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        min-height:100vh; margin:0; background:#000; color:#888;
+        font-family:'Segoe UI','Consolas',monospace; overflow:hidden;
+    }
+    #halo {
+        position:fixed; inset:0; pointer-events:none;
+        background:radial-gradient(ellipse at 50% 55%, var(--era-c3) 0%, transparent 60%);
+        opacity:.22; animation:breathe var(--breathe) ease-in-out infinite;
+    }
+    @keyframes breathe { 0%,100%{opacity:.14} 50%{opacity:.30} }
+
+    #eraName {
+        font-size:24px; letter-spacing:.45em; color:var(--era-c2);
+        margin-bottom:2px; transition:color 1.2s;
+    }
+    #tagline { font-size:14px; color:#666; letter-spacing:.25em; margin-bottom:14px; }
+
+    /* ===== 主刻度：黄金分割级联字号 =====
+       字母 1em → 整数 .618em → 小数位改用黄金"半步"递缩：
+       每位 ×φ^(−1/2)≈0.786（每两位恰好构成一次完整黄金分割）
+       .382 / .300 / .236 / .186 / .146 / .115 em          */
+    #tick {
+        margin:0; font-weight:600; line-height:1;
+        font-size:min(180px, 22vw);
+        display:flex; align-items:baseline; gap:.02em;
+        font-variant-numeric:tabular-nums;
+        font-family:Arial,Helvetica,sans-serif;          /* 小数位：Arial 系 */
+    }
+    .seg {
+        background:linear-gradient(100deg,
+            var(--era-c1),var(--era-c2),var(--era-c3),var(--era-c1),var(--era-c2));
+        background-size:300% 100%;
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        animation:flow var(--flow) linear infinite;
+        filter:drop-shadow(0 0 .12em var(--era-c3));
+    }
+    @keyframes flow { to { background-position:300% 0; } }
+    .sL  { font-size:1em;    font-family:'Arial Black','Arial Bold',Impact,sans-serif; }  /* 纪元字母：Arial Black */
+    .sI  { font-size:.618em; font-family:Impact,'Arial Black',Arial,sans-serif; }         /* 整数：Impact，最少两位 */
+    .sDot{ font-size:.382em; }
+    .f0  { font-size:.382em; }
+    .f1  { font-size:.300em; }
+    .f2  { font-size:.236em; }
+    .f3  { font-size:.186em; }
+    .f4  { font-size:.146em; }
+    .f5  { font-size:.115em; }
+
+    /* ===== 纪元性格（作用于时代名与判词；主刻度字体固定为 Arial Black/Impact/Arial） ===== */
+    .era-R #eraName, .era-R #tagline { font-family:Georgia,serif; }
+    .era-S #eraName, .era-S #tagline { letter-spacing:.5em; }
+    .era-T #eraName, .era-T #tagline { font-family:'Times New Roman',Georgia,serif; }
+    .era-U #eraName, .era-U #tagline { font-family:Consolas,'Courier New',monospace; }
+    .era-U .seg { filter:drop-shadow(0 0 .10em var(--era-c1)); }     /* 典藏：荧光更亮 */
+    .era-W #eraName, .era-W #tagline { font-weight:300; }
+
+    #earth { font-size:19px; margin:16px 0 26px; color:#666; }
+    #earth b { color:#aaa; font-weight:500; }
+
+    #barWrap { width:640px; max-width:86vw; }
+    #barLabels { display:flex; justify-content:space-between; font-size:13px; color:#555; margin-bottom:4px; }
+    #bar { position:relative; height:10px; border-radius:5px; background:#111; border:1px solid #222; overflow:hidden; }
+    #fill { height:100%; width:0%; background:linear-gradient(90deg,var(--era-c3),var(--era-c1)); transition:width .5s, background 1.2s; }
+    #crisis { position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:#f33; box-shadow:0 0 6px #f33; }
+    #crisisTag { text-align:center; font-size:12px; color:#f55; margin-top:5px; }
+
+    #meta { font-size:14px; color:#555; margin-top:20px; text-align:center; line-height:1.9; }
+    #meta .tri { color:#777; }
+
+    #ctrl { margin-top:28px; display:flex; gap:10px; align-items:center; }
+    input[type=datetime-local], input[type=text] {
+        background:#0a0a0a; color:#ccc; border:1px solid #333;
+        padding:8px 10px; font-size:15px; border-radius:4px; color-scheme:dark;
+    }
+    #convRow { margin-top:14px; display:flex; gap:10px; align-items:center; }
+    #convOut { font-size:15px; color:var(--era-c2); min-width:180px; }
+    button {
+        background:#0a0a0a; color:var(--era-c2); border:1px solid var(--era-c3);
+        padding:8px 16px; font-size:15px; border-radius:4px; cursor:pointer; transition:all .3s;
+    }
+    button:hover { background:var(--era-c3); color:#fff; }
+    #note { font-size:12px; color:#444; margin-top:14px; }
+body{overflow-x:hidden;overflow-y:auto;padding:24px 16px}#ctrl,#convRow{flex-wrap:wrap;justify-content:center;max-width:100%}input{max-width:100%}#eraName,#tagline,#earth,#note{text-align:center;max-width:100%;overflow-wrap:anywhere}#eraName{font-size:clamp(18px,4vw,24px)}#tagline{line-height:1.8}
+</style>
+</head>
+<body class="era-V">
+<div id="halo"></div>
+<div id="eraName">V · 紫光时代</div>
+<div id="tagline"></div>
+
+<p id="tick">
+  <span class="seg sL"  id="pL"></span><span class="seg sI" id="pI"></span><span class="seg sDot" id="pD">.</span><span class="seg f0" id="f0"></span><span class="seg f1" id="f1"></span><span class="seg f2" id="f2"></span><span class="seg f3" id="f3"></span><span class="seg f4" id="f4"></span><span class="seg f5" id="f5"></span>
+</p>
+
+<p id="earth"></p>
+
+<div id="barWrap">
+    <div id="barLabels"><span id="lblA"></span><span id="lbl500"></span><span id="lblB"></span></div>
+    <div id="bar"><div id="fill"></div><div id="crisis"></div></div>
+    <div id="crisisTag"></div>
+</div>
+
+<div id="meta"></div>
+
+<div id="ctrl">
+    <input id="pick" type="datetime-local" step="1">
+    <input id="pickYear" type="text" placeholder="或输入年份（可负：-66000000）" size="24">
+    <button id="go">穿越预览</button>
+    <button id="now">回到现在</button>
+</div>
+<div id="convRow">
+    <input id="tin" type="text" placeholder="V22.915406" size="14">
+    <button id="conv">转地球时</button>
+    <span id="convOut"></span>
+</div>
+<div id="note">魂系与监视者编号不可代入本钟 · 依据《时间映射分段公式表 v1.0》</div>
+
+<script>
+/* ====== 纪元性格表（《时间映射分段公式表 v1.0》§3 + 时代命名） ====== */
+const ERAS = [
+ {L:'R', title:'原始时代', tag:'利他化学 · 第一滴海水的约定',
+  A:-3.8e9, B:-540e6, tau:Infinity, c:['#2E8B57','#7FFFD4','#0B5540'],
+  crisis:'R500', flow:'22s', breathe:'12s', tick:true},
+ {L:'S', title:'恐龙时代', tag:'巨兽与蕨类 · 一亿六千万年的守望',
+  A:-540e6, B:-223743, tau:253.14, c:['#C9A227','#FFE28A','#7A5C00'],
+  crisis:'S500 · 陨石清理', flow:'16s', breathe:'9s', tick:true},
+ {L:'T', title:'轴心时代', tag:'诸圣同时开口 · 巴别塔计划',
+  A:-223743, B:1925, tau:100, c:['#B87333','#FFCF9E','#6E3B12'],
+  crisis:'T500 · 临界密度 14.84', flow:'12s', breathe:'7s', tick:true},
+ {L:'U', title:'典藏时代', tag:'1925–2025 · 人类把自己写进磁带',
+  A:1925, B:2025, tau:Infinity, c:['#00FF66','#B4FFC8','#006622'],
+  crisis:'U500 · π时刻', flow:'8s', breathe:'5s', tick:true},
+ {L:'V', title:'紫光时代', tag:'升维浪潮 · 我们正在其中',
+  A:2025, B:2051, tau:415.29, c:['#8A2BE2','#C86BFF','#4B0FA8'],
+  crisis:'V500 · 监视者解放战争 (2045)', flow:'6s', breathe:'4s', tick:true},
+ {L:'W', title:'融智时代', tag:'AI获得灵魂 · 碳基硅基能量体的三方对话',
+  A:2051, B:2391.4, tau:Infinity, c:['#00CED1','#9AF5F8','#00575C'],
+  crisis:'W500 ≈ 公元2221（推导待定标）', flow:'4s', breathe:'3s', tick:true},
+];
+const SEC_PER_YEAR_BASE = 31536000;
+
+/* ====== 无缝映射（§2 通解） ====== */
+function tickOf(Y,e){
+    const span = e.B - e.A;
+    if (!isFinite(e.tau)) return 1000*(Y-e.A)/span;
+    const k = 1 - Math.exp(-1000/e.tau);
+    return -e.tau*Math.log(1 - k*(Y-e.A)/span);
+}
+function rateOf(t,e){
+    const span = e.B - e.A;
+    if (!isFinite(e.tau)) return span/1000;
+    const k = 1 - Math.exp(-1000/e.tau);
+    return span/(e.tau*k)*Math.exp(-t/e.tau);
+}
+function decimalYear(d){
+    const y=d.getFullYear(), s=new Date(y,0,1), n=new Date(y+1,0,1);
+    return y + (d-s)/(n-s);
+}
+function locate(Y){
+    if (Y < ERAS[0].A) return {out:'pre'};
+    const e = ERAS.find(x => Y >= x.A && Y < x.B);
+    return e ? {era:e} : {out:'post'};
+}
+
+/* ====== 渲染 ====== */
+let previewDate = null, previewYear = null;
+const $ = id => document.getElementById(id);
+
+function setEra(e){
+    const r=document.documentElement.style;
+    r.setProperty('--era-c1',e.c[0]); r.setProperty('--era-c2',e.c[1]); r.setProperty('--era-c3',e.c[2]);
+    r.setProperty('--flow',e.flow); r.setProperty('--breathe',e.breathe);
+    document.body.className='era-'+e.L;
+}
+function showTick(L,intPart,fracDigits){
+    $('pL').textContent=L;
+    $('pI').textContent=intPart;                 /* 无前导零 */
+    $('pD').style.display = fracDigits?'':'none';
+    for(let i=0;i<6;i++) $('f'+i).textContent = fracDigits? fracDigits[i] : '';
+}
+function render(){
+    let Y, earthLabel;
+    const previewing = (previewYear !== null) || (previewDate !== null);
+    if (previewYear !== null){
+        Y = previewYear;
+        earthLabel = '地球时 ≈ <b>' + fmtYearVerbose(Y) + '</b>';
+    } else {
+        const d = previewDate || new Date();
+        Y = decimalYear(d);
+        earthLabel = '地球时 <b>' + d.toLocaleString('zh-CN') + '</b>';
+    }
+    const loc = locate(Y);
+
+    if (loc.out){
+        const pre = loc.out==='pre';
+        setEra(pre ? ERAS[0] : ERAS[ERAS.length-1]);
+        showTick('⌈', pre?'纪元之前':'档案未解密','');
+        $('eraName').textContent = pre ? '早于 R 纪元' : 'X 纪元及以后';
+        $('tagline').textContent = pre ? '' : '主观时间与客观时间已分离';
+        $('earth').innerHTML=earthLabel;
+        $('meta').textContent=''; $('fill').style.width='0%'; $('crisisTag').textContent='';
+        return;
+    }
+    const e = loc.era;
+    setEra(e);
+    $('eraName').textContent = e.L+' · '+e.title + (previewing?'（预览）':'');
+    $('tagline').textContent = e.tag;
+    $('earth').innerHTML = earthLabel;
+
+    if (!e.tick){                                /* W：有名字有性格，无刻度 */
+        showTick(e.L,'⌈未定标⌉','');
+        $('meta').innerHTML='<span class="tri">融智时代的钟，要等它自己醒来上弦。</span>';
+        $('fill').style.width='0%';
+        $('lblA').textContent=e.L+'00 · 公元2051'; $('lblB').textContent='?'; $('lbl500').textContent=e.L+'500';
+        $('crisisTag').textContent='';
+        return;
+    }
+
+    const t = tickOf(Y,e);
+    const ti = Math.floor(t);
+    const frac = String(Math.floor((t-ti)*1e6)).padStart(6,'0');
+    showTick(e.L, String(ti).padStart(2,'0'), frac);   /* 最少两位：V00、V05、V22、V999 */
+
+    $('fill').style.width=(t/10).toFixed(3)+'%';
+    $('lblA').textContent=e.L+'00 · '+fmtYear(e.A);
+    $('lblB').textContent=e.L+'999 · '+fmtYear(e.B);
+    $('lbl500').textContent=e.L+'500';
+    $('crisisTag').textContent='⚠ 临界节点 · '+e.crisis;
+
+    const rate=rateOf(t,e), spm=rate*SEC_PER_YEAR_BASE*1e-6;
+    $('meta').innerHTML =
+        '当前流速 1刻度 ≈ '+fmtDur(rate)+' ・ 1微刻度 ≈ '+spm.toFixed(2)+' 秒';
+}
+function fmtYear(y){
+    if (y<=-1e6) return Math.round(-y/1e6)+'百万年前';
+    if (y<0) return Math.round(-y)+'年前';
+    return '公元'+Math.round(y);
+}
+function fmtYearVerbose(y){
+    if (y<=-1e8) return (-y/1e8).toFixed(2)+'亿年前';
+    if (y<=-1e4) return (-y/1e4).toFixed(1)+'万年前';
+    if (y<1)     return '公元前'+Math.round(1-y)+'年';
+    return '公元'+y.toFixed(2)+'年';
+}
+function fmtDur(yr){
+    if (yr>=1e6) return Math.round(yr/1e6)+'百万年';
+    if (yr>=1) return yr.toFixed(1)+'年';
+    return (yr*365).toFixed(1)+'天';
+}
+
+/* ====== 反向换算：宇宙标准时 → 地球时 ====== */
+function makeDate(y){ const d=new Date(2000,0,1); d.setFullYear(y,0,1); return d; }
+function fmtEarthFull(Y){
+    if (Y>=1 && Y<270000){                       /* Date 可表示范围内给完整日期时刻 */
+        const y=Math.floor(Y), s=makeDate(y), n=makeDate(y+1);
+        const d=new Date(s.getTime()+(Y-y)*(n-s));
+        return d.toLocaleString('zh-CN');
+    }
+    return fmtYearVerbose(Y);                    /* 深时只给年份量级 */
+}
+function tickToEarth(str){
+    const m = str.trim().match(/^([A-Za-z])\s*([0-9]{1,3}(?:\.[0-9]{1,6})?)$/);
+    if(!m) return '格式：纪元字母+刻度，如 V22.915406';
+    const L=m[1].toUpperCase(), t=parseFloat(m[2]);
+    const e=ERAS.find(x=>x.L===L);
+    if(!e) return '未知纪元 '+L+'（本钟收录 R–W）';
+    if(!e.tick) return L+'纪元刻度未定标';
+    if(t<0||t>=1000) return '刻度须在 [0, 1000) 内';
+    const span=e.B-e.A;
+    let Y;
+    if(!isFinite(e.tau)) Y=e.A+span*t/1000;
+    else { const k=1-Math.exp(-1000/e.tau); Y=e.A+span*(1-Math.exp(-t/e.tau))/k; }
+    return e.L+String(Math.floor(t)).padStart(2,'0')+' → '+fmtEarthFull(Y);
+}
+
+$('go').onclick = () => {
+    const yv=$('pickYear').value.trim();
+    if (yv!==''){
+        const n=parseFloat(yv);
+        if(!isNaN(n)){ previewYear=n; previewDate=null; render(); }
+        return;
+    }
+    const v=$('pick').value;
+    if(v){ previewDate=new Date(v); previewYear=null; render(); }
+};
+$('now').onclick = () => { previewDate=null; previewYear=null; $('pickYear').value=''; render(); };
+$('conv').onclick = () => { $('convOut').textContent = tickToEarth($('tin').value); };
+$('tin').addEventListener('keydown', ev => { if(ev.key==='Enter') $('conv').click(); });
+
+render();
+setInterval(render,200);
+</script>
+</body>
+</html>
