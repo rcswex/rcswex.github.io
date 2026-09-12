@@ -7,9 +7,10 @@ const root=path.resolve(import.meta.dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const landing=read('index.html');
 const links=[...landing.matchAll(/href="\.\/([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(links,['hexclock/','psaclock/','trisclock/','diatonic/']);
+assert.deepEqual(links,['choreographer/','nakthu/','hexclock/','psaclock/','trisclock/','diatonic/']);
 for(const link of links)assert.ok(fs.existsSync(path.join(root,link,'index.html')));
-for(const clock of links.slice(0,3)){
+const clocks=['hexclock/','psaclock/','trisclock/'];
+for(const clock of clocks){
  const html=read(clock+'index.html');
  assert.match(html,/<meta[^>]+charset=/i);assert.match(html,/<meta[^>]+name="viewport"/i);assert.match(html,/<title>[^<]+<\/title>/);
  const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
@@ -39,4 +40,4 @@ try{
   assert.equal(response.status,200,route);await response.arrayBuffer();
  }
 }finally{await new Promise(r=>server.close(r));}
-console.log(JSON.stringify({passed:true,homepageLinks:4,clockScripts:3,pianoAssets:2,httpRoutes:7},null,2));
+console.log(JSON.stringify({passed:true,homepageLinks:links.length,clockScripts:clocks.length,pianoAssets:assets.length,httpRoutes:1+links.length+assets.length},null,2));
