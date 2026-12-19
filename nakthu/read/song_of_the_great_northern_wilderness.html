@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《北大荒人的歌》译进梦天语</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23245e51%22/%3E%3Cpath d=%22M9 24V8l14 16V8%22 fill=%22none%22 stroke=%22%23fcfaf5%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<style>
+:root{--paper:#fcfaf5;--ink:#263b3a;--muted:#61716d;--line:#dce2d9;--accent:#245e51;--soft:#edf2ea;--serif:"Noto Serif SC","Source Han Serif SC","Cambria","Microsoft YaHei",serif}
+*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:85px}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.85}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#a24e31}header{position:sticky;top:0;z-index:5;background:rgba(252,250,245,.97);border-bottom:1px solid var(--line);padding:13px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}.brand{text-decoration:none;letter-spacing:.13em;font-weight:700;font-size:14px}header nav{display:flex;gap:24px;font-size:14px}header nav a{text-decoration:none}.stamp{margin-left:auto;font-size:12px;color:var(--muted)}.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr)}aside{position:sticky;top:65px;height:calc(100vh - 65px);border-right:1px solid var(--line);padding:27px 17px 20px 22px;overflow:auto}aside input{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid #b7c9bd;border-radius:5px;background:white;color:var(--ink)}.hint{font-size:12px;color:var(--muted);margin:6px 0 18px}.toc a{display:block;text-decoration:none;font-size:13px;line-height:1.6;padding:6px 7px;border-radius:4px}.toc a:hover,.toc a.current{background:var(--soft)}.toc .sub{padding-left:19px;color:#536864}.toc .entry{border-left:2px solid #c2d4c6;margin-top:2px}.toc .hidden{display:none}.empty{color:var(--muted);font-size:13px}main{padding:48px clamp(22px,5vw,78px) 90px;min-width:0;max-width:1120px}.meta{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:23px}.source{float:right}article{font-size:17px;overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.5;font-family:var(--serif);font-weight:650;scroll-margin-top:90px}h1{font-size:35px;letter-spacing:.03em;margin:0 0 28px}h2{font-size:27px;margin:58px 0 23px;padding-top:15px;border-top:1px solid var(--line)}h3{font-size:22px;margin:35px 0 17px}h4{font-size:19px;margin:29px 0 13px}p{margin:15px 0}li{margin:5px 0}strong{font-weight:650}code{font-family:"Cambria","Segoe UI","Arial",sans-serif;font-size:1.04em;background:#edf0e8;border-radius:3px;padding:1px 4px;white-space:normal;line-height:1.85}pre{background:#eaf0e8;padding:18px;border-radius:5px;overflow:auto;font-size:14px}pre code{padding:0;white-space:pre;font-family:Consolas,monospace}blockquote{border-left:3px solid #97b3a2;margin:25px 0;padding:2px 23px;background:#f2f4ec;color:#3c5147}blockquote p{margin:10px 0}hr{border:0;border-top:1px solid var(--line);margin:35px 0}.table-wrap{max-width:100%;overflow-x:auto;margin:22px 0}table{border-collapse:collapse;min-width:65%;font-size:15px;line-height:1.7}th{background:#e8eee4;text-align:left;font-weight:650}th,td{padding:10px 13px;border:1px solid #d7dfd1;vertical-align:top}td code{background:transparent}td:first-child{min-width:85px}article img{max-width:100%}.footer{margin-top:65px;border-top:1px solid var(--line);padding-top:17px;font-size:13px;color:var(--muted)}.navtoggle{display:none}button{font:inherit;border:1px solid #adc0af;border-radius:5px;padding:7px 12px;background:#f7faf3;color:var(--accent);cursor:pointer}.home{max-width:1120px;margin:auto;padding:67px 32px}.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.15em}.home h1{font-size:49px;line-height:1.25;max-width:840px}.lead{font-size:21px;max-width:760px;color:#50625a}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0}.card{display:block;text-decoration:none;color:var(--ink);border:1px solid #cdd8c9;padding:26px 23px;background:#f6f7ef;border-radius:7px}.card .num{font-size:12px;letter-spacing:.15em;color:#6b8070}.card h2{font-size:26px;margin:15px 0;border:0;padding:0}.card p{font-size:15px;line-height:1.8;color:#526459}.card .open{color:var(--accent);font-size:14px}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:30px}.secondary h2{font-size:22px;margin-top:25px}.secondary li{font-size:15px}.fine{font-size:13px;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}header{padding:11px 17px;gap:16px}.stamp{display:none}header nav{gap:17px}.navtoggle{display:inline-block;font-size:13px;padding:2px 9px;margin-left:auto}aside{display:none;position:fixed;left:0;top:61px;bottom:0;z-index:6;width:min(85vw,330px);height:calc(100vh - 61px);background:var(--paper);box-shadow:4px 0 20px #30483a26}aside.open{display:block}main{padding:30px 21px 60px}article{font-size:16px}h1{font-size:29px}h2{font-size:24px}.home{padding:35px 21px}.home h1{font-size:35px}.lead{font-size:18px}.cards{grid-template-columns:1fr;gap:15px}.secondary{grid-template-columns:1fr;gap:0}.source{float:none;display:block}.card{padding:23px}}
+@media print{header,aside,.meta,.footer{display:none}.layout{display:block}main{max-width:none;padding:0}body{background:#fff;font-size:11pt}article{font-size:11pt}h1{font-size:24pt}h2{break-before:auto}h1,h2,h3,h4{break-after:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:9pt}pre{white-space:pre-wrap}tr{break-inside:avoid}}
+
+[hidden]{display:none!important}
+/* Charis 7.000, copyright SIL Global. License: fonts/OFL.txt. */
+@font-face{font-family:"Nakthu Charis";src:url("../fonts/Charis_Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Nakthu Charis";src:url("../fonts/Charis_SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Nakthu Charis";src:url("../fonts/Charis_Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+:root{--nakthu-serif:"Nakthu Charis","Charis","Charis SIL","Gentium Plus","Cambria","Times New Roman",serif}
+.article .nakthu,.article .headword,.article :not(pre)>code{font-family:var(--nakthu-serif);font-synthesis:none;letter-spacing:normal;font-kerning:normal;font-variant-ligatures:none}
+.article .nakthu{font-size:1.1em;font-weight:500;line-height:1.8}
+.article strong>.nakthu,.article .headword{font-weight:700}
+.article .headword{font-size:1.16em;line-height:1.8;color:var(--accent)}
+.article :not(pre)>code{font-size:1.14em;font-weight:600;line-height:1.8;padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.article strong>code,.article h1 code,.article h2 code,.article h3 code,.article h4 code{font-weight:700}
+.article h1 code,.article h2 code,.article h3 code,.article h4 code{font-size:1em}
+.article td code,.article th code{font-size:1.12em;padding:1px 2px}
+.article pre code{font-family:Consolas,monospace;font-size:1.04em;font-weight:400}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip{position:fixed;top:-100px;left:16px;z-index:20;background:var(--paper);padding:10px 16px}.skip:focus{top:8px}
+.sidebar label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sidebar{top:var(--header-height,65px);height:calc(100dvh - var(--header-height,65px))}
+.toc{margin-top:18px}.toc a{overflow-wrap:anywhere}
+.pages [aria-current=page]{text-decoration:underline;text-underline-offset:5px}
+.article p{white-space:pre-line}.article h1:not(:first-child){margin-top:58px}
+.article summary{cursor:pointer}
+.toplink{display:block;text-align:right;margin-top:65px;font-size:13px}
+.back{display:inline-block;margin-bottom:28px;font-size:13px;text-decoration:none}
+.books.cards{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0}
+.books li{margin:0}.books .card{height:100%}.books .card h2{margin-top:0}
+@media(max-width:850px){.header .pages{order:3;width:100%}.books.cards{grid-template-columns:1fr}.sidebar{top:var(--header-height,61px);height:calc(100dvh - var(--header-height,61px))}}
+@media print{.skip,.toplink{display:none}.article pre code{white-space:pre-wrap}table{width:100%;table-layout:fixed}th,td{overflow-wrap:anywhere}}
+</style>
+<style>
+.toc a.length-hit::before{content:attr(data-long) ' · 长读，查原词'}
+.toc a.code-hit::before{content:attr(data-code) ' · 数词，查本形'}
+.toc a.length-hit::before,.toc a.code-hit::before{color:var(--accent,#295646);font-size:.94em;display:block;font-weight:600;margin-bottom:.15em}
+.header .pages{align-items:center;gap:clamp(12px,2vw,24px);flex-wrap:wrap}.header .pages a{white-space:nowrap}
+.article .definition{scroll-margin-top:calc(var(--header-height,64px) + 15px);padding:8px 4px;margin-block:5px;border-bottom:1px solid var(--line,#e5e4d9)}
+.article [id]:target,.article .definition:target,.article .zi:target{background:#f5edd8;outline:2px solid #d3b68c;outline-offset:4px;border-radius:3px}
+.article tr[id^=tail-]{scroll-margin-top:calc(var(--header-height,64px) + 24px)}.article tr[id^=tail-] td:first-child{min-width:7em}.article tr[id^=tail-] td:nth-child(2){min-width:8em}.article tr[id^=tail-] td:nth-child(n+3){min-width:13em}.article tr[id^=tail-]:target td{background:#f6ebd2}
+.article tr[id^=path-]{scroll-margin-top:calc(var(--header-height,64px) + 32px)}.article tr[id^=path-] a{color:var(--accent,#295646);text-underline-offset:3px}.article tr[id^=path-] a:not(:focus):not(:hover){text-decoration:none}.article tr[id^=path-] :is(td:first-child,td:nth-child(2)) code{white-space:nowrap}.article tr[id^=path-] td{line-height:1.72}
+.article .see-rows{font-size:.82em;color:var(--muted,#617469);margin-inline-start:.8em;white-space:normal}
+.more-refs{background:none;border:0;padding:0 .4em;color:var(--accent);font:inherit;cursor:pointer}.more-refs:hover{text-decoration:underline}
+.see-rows a{padding:0 .26em}.toc{display:flex;flex-direction:column;align-items:stretch}.toc a{flex:none}.toc a[hidden]{display:none}.toc .entry{font-family:"Nakthu Charis","Microsoft YaHei",sans-serif}
+.article pre code{font-family:var(--nakthu-serif);font-weight:500}
+.article :not(pre)>code,.article .headword{overflow-wrap:anywhere;word-break:normal}
+[lang="und-Latn"]{font-family:var(--nakthu-serif);font-weight:600}
+@media(max-width:850px){.header .pages{gap:6px 18px}.header{flex-wrap:wrap;row-gap:8px}.article h1{overflow-wrap:anywhere}}
+@media print{.article [id]:target{outline:none}.article .definition{break-inside:avoid}}
+
+header nav[aria-label="阅读导航"]{align-items:center;flex-wrap:wrap;gap:5px clamp(12px,1.7vw,23px)}
+header nav[aria-label="阅读导航"] a{white-space:nowrap;line-height:2}
+header nav a.pdf-link{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}
+header nav a[aria-current="page"],header nav a:focus-visible,header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.pdf-arrow{vertical-align:middle;flex:none}
+.ink-dl,.article a.ink-dl,.home a.ink-dl{display:inline-flex;justify-content:center;white-space:nowrap;align-items:center;gap:7px;font:600 14px/1.4 'Segoe UI','Microsoft YaHei',sans-serif;padding:10px 16px;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:5px;letter-spacing:.025em;text-decoration:none;transition:background-color .12s}
+.ink-dl:focus-visible,.ink-dl:hover,.article a.ink-dl:hover,.home a.ink-dl:hover{background:#143f38;color:white;text-decoration:none}
+.ink-dl:focus-visible,.pdf-link:focus-visible{outline:3px solid #b27e3e;outline-offset:4px}
+.article .volume-title{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;margin:0 0 28px 0;flex-wrap:wrap}
+.article .volume-title h1{min-width:0;margin:0;flex:1 1 360px;overflow-wrap:anywhere}
+.volume-title .download{display:flex;flex-direction:column;align-items:center;line-height:1.6;gap:6px;flex:none}
+.download small{font:13px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:.01em;color:var(--muted)}
+@media(max-width:950px){
+  header.header,.home-header{gap:7px 18px}
+  .header .pages,header nav[aria-label="阅读导航"]{gap:3px 16px}
+  .volume-title .download{flex-direction:row;gap:12px;flex-wrap:wrap}
+}
+@media(max-width:560px){
+  header nav[aria-label="阅读导航"],.header .pages{display:grid;grid-template-columns:repeat(4,auto);gap:1px 10px;width:100%;font-size:13px;justify-content:space-between}
+  header nav a.pdf-link{gap:3px} header nav .pdf-arrow{width:14px}
+  .article .volume-title h1{flex-basis:100%;font-size:clamp(23px,6.3vw,30px)}
+  .article .volume-title{margin-bottom:20px}
+}
+@media(max-width:345px){header nav[aria-label="阅读导航"],.header .pages{font-size:12px;gap:2px 5px} header nav .pdf-arrow{display:none}}
+@media print{.download,.ink-dl{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳至正文</a>
+<header class="header"><a class="brand" href="../index.html">NAKTHU · 梦天语</a><nav class="pages" aria-label="阅读导航"><a href="nakthu.html">主书</a><a href="nakthu_dictionary.html">词典</a><a href="chinese_nakthu_dictionary.html">汉字词典</a><a href="ten_lessons.html">十课</a><a href="nakthu_clock.html">纪年钟</a><a href="onset_clusters.html">复起首</a><a href="library.html" aria-current="page">文库</a><a class="pdf-link" href="download_pdf.html"><svg class="pdf-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 12v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>下载PDF</a></nav><button class="menu navtoggle" type="button" aria-expanded="false" aria-controls="sidebar">目录</button></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="本页目录"><label for="query">筛选目录</label><input id="query" type="search" placeholder="筛选目录" autocomplete="off"><nav class="toc" aria-label="章节目录"><a class="" href="#section-2" data-search="一 · 原文">一 · 原文</a><a class="" href="#section-3" data-search="二 · 梦天语译文">二 · 梦天语译文</a><a class="" href="#section-4" data-search="三 · 逐词直译">三 · 逐词直译</a><a class="" href="#section-5" data-search="四 · 落点读">四 · 落点读</a><a class="" href="#section-6" data-search="五 · 译解">五 · 译解</a><a class="sub" href="#section-7" data-search="5.1 献出去，在你那里找到">5.1　献出去，在你那里找到</a><a class="sub" href="#section-8" data-search="5.2 隔得很远，站得很近">5.2　隔得很远，站得很近</a><a class="sub" href="#section-9" data-search="5.3 全篇只有一枚判据：第一眼">5.3 全篇只有一枚判据：第一眼</a><a class="sub" href="#section-10" data-search="5.4 三种「啊」，四处声音">5.4　三种「啊」，四处声音</a><a class="sub" href="#section-11" data-search="5.5 你担心的一生，我口中的明天">5.5　你担心的一生，我口中的明天</a><a class="sub" href="#section-12" data-search="5.6 爱开头在我身上流，结尾在你身上抱">5.6 爱开头在我身上流，结尾在你身上抱</a><a class="sub" href="#section-13" data-search="5.7 水做的线">5.7　水做的线</a><a class="sub" href="#section-14" data-search="5.8 风雨两次">5.8　风雨两次</a><a class="sub" href="#section-15" data-search="5.9 展开来的是沃野">5.9　展开来的是沃野</a><a class="sub" href="#section-16" data-search="5.10 写给一片土地">5.10　写给一片土地</a><a class="" href="#section-17" data-search="六 · 增减与补注">六 · 增减与补注</a><a class="" href="#section-18" data-search="七 · 篇中用词">七 · 篇中用词</a><a class="" href="#section-19" data-search="八 · 校记">八 · 校记</a></nav><p class="empty" role="status" hidden>没有匹配结果。</p></aside><main class="reader"><article class="article" id="content"><h1 id="section-1">《北大荒人的歌》译进梦天语</h1>
+<p>——<strong>副歌里，我把我的全部献给了你。到最后一节，命在你的果实里，血在你的江河里。</strong></p>
+<hr />
+<h2 id="section-2">一 · 原文</h2>
+<pre><code>《北大荒人的歌》
+
+第一眼就看到了你，
+爱的热流就涌进心底；
+站在草原上呼喊，
+北大荒啊我爱你。
+
+爱你那广阔的沃野，
+爱你那豪放的风姿。
+啊，北大荒，我的北大荒，
+我把一切都献给了你。
+
+几十年风风雨雨，
+我们同甘共苦在一起。
+一起分享春光的爱抚，
+一起经受风雨的洗礼。
+
+你为我命运焦虑，
+我为你的丰收欢喜。
+啊，北大荒，我的北大荒，
+我把一切都献给了你。
+
+你的果实里，有我的生命；
+你的江河里，有我的血液。
+即使明朝啊我逝去，
+也要长眠在你的怀抱里！
+</code></pre>
+<hr />
+<h2 id="section-3">二 · 梦天语译文</h2>
+<p>题作 <code>« hūn-xə̄p-θīh-nəm nə̄k-θeām »</code>。先说北大荒这一处，再说人的歌。</p>
+<pre><code>〔一〕
+tīt-nim-gā, nā nī gạ-i:.
+ɣə̄ɣ-slāi nā-stā:-hə̄ɣ-nəm də́ŋ.
+θə̄ŋ-xə̄ŋ-nəm nā mlụ, hrú.
+ʔâ! hūn-xə̄p-θỉh, nā nī ʔāiʔ.
+
+〔二〕
+nā nī-ŋə̄l-bāb-xə̄ŋ ʔāiʔ.
+nā nī-gāer ʔāiʔ.
+ʔā! hūn-xə̄p-θỉh, « nā-hūn-xə̄p-θỉh »,
+nā nā-wā nī hlạ:.
+
+〔三〕
+wə̄w tīm-tə̄ŋ — hə̄θ ʔəʔ lə̄p.
+və̄l-nəm bə̄l ʔəʔ māx.
+θə̄w-ʃi-ɣə̄ɣ nā-və fə̄l-dēt.
+hə̄θ ʔəʔ lə̄p nā-və lə̣t.
+
+〔四〕
+nī smə̄n iu nā-gāg-də̄x-xə̄p.
+nā pə̄v iu nī-pā-bə̄b-ŋə̄n.
+ʔā! hūn-xə̄p-θỉh, « nā-hūn-xə̄p-θỉh »,
+nā nā-wā nī hlạ:.
+
+〔五〕
+nī-pā-bə̄b-nəm nā-gāg.
+nī-lə̄s-sə̄ŋ-nəm nā-lə̄ɣ.
+ʔā:! gə́θ-ʃə̄ɣ nā də̄x əo,
+nī-nāim-nəm nā srə̄s-mə̄s dlí iə:!
+</code></pre>
+<p>原文五节二十行，译文也作五节二十行。第二、四节末尾两行完全相同。「北大荒啊」与「即使明朝啊」把叹声挪到名字或分句之前，见 5.4。</p>
+<p>全盛期文学体。全篇只在第一眼作了一次证。</p>
+<hr />
+<h2 id="section-4">三 · 逐词直译</h2>
+<pre><code>〔一〕
+tīt-nim-gā, nā nī gạ-i:.
+一〔序〕—看，我　你　看·成〔亲眼〕
+ɣə̄ɣ-slāi nā-stā:-hə̄ɣ-nəm də́ŋ.
+热—流爱　我—心—内〔到〕　进
+θə̄ŋ-xə̄ŋ-nəm nā mlụ, hrú.
+草—原〔在〕　我　站·成，喊
+ʔâ! hūn-xə̄p-θỉh, nā nī ʔāiʔ.
+啊〔喊〕　北大荒〔唤〕，我　你　爱
+
+〔二〕
+nā nī-ŋə̄l-bāb-xə̄ŋ ʔāiʔ.
+我　你—广—养—原野　爱
+nā nī-gāer ʔāiʔ.
+我　你—活美　爱
+ʔā! hūn-xə̄p-θỉh, « nā-hūn-xə̄p-θỉh »,
+啊　北大荒〔唤〕，我—北大荒〔唤〕
+nā nā-wā nī hlạ:.
+我　我—全部　你　献·成
+
+〔三〕
+wə̄w tīm-tə̄ŋ — hə̄θ ʔəʔ lə̄p.
+年　二—阶　／　风　与　雨
+və̄l-nəm bə̄l ʔəʔ māx.
+共〔在〕　甜　与　苦
+θə̄w-ʃi-ɣə̄ɣ nā-və fə̄l-dēt.
+春—亮　我们　柔—触
+hə̄θ ʔəʔ lə̄p nā-və lə̣t.
+风　与　雨　我们　洗·成
+
+〔四〕
+nī smə̄n iu nā-gāg-də̄x-xə̄p.
+你　忧　因　我—生命—道路
+nā pə̄v iu nī-pā-bə̄b-ŋə̄n.
+我　欢喜　因　你—果实—多
+ʔā! hūn-xə̄p-θỉh, « nā-hūn-xə̄p-θỉh »,
+啊　北大荒〔唤〕，我—北大荒〔唤〕
+nā nā-wā nī hlạ:.
+我　我—全部　你　献·成
+
+〔五〕
+nī-pā-bə̄b-nəm nā-gāg.
+你—果实〔在〕　我—生命
+nī-lə̄s-sə̄ŋ-nəm nā-lə̄ɣ.
+你—水—线〔在〕　我—血
+ʔā:! gə́θ-ʃə̄ɣ nā də̄x əo,
+啊〔长叹〕　明天　我　离开　倘
+nī-nāim-nəm nā srə̄s-mə̄s dlí iə:!
+你—怀爱〔在〕　我　长—睡　要　纵然
+</code></pre>
+<hr />
+<h2 id="section-5">四 · 落点读</h2>
+<p>题名回读为「北大荒那地方，人的歌」。</p>
+<pre><code>〔一〕
+第一眼，我就亲眼看见了你。
+一股热热的爱流进我心底。
+我站在草原上，大声喊，
+嗨，北大荒啊，我爱你。
+
+〔二〕
+我爱你那宽广肥沃的原野，
+我爱你那一身响亮亮的美。
+啊，北大荒，我的北大荒，
+我把我的全部献给了你。
+
+〔三〕
+几十年，风啊，雨啊。
+在一起的日子，甜也一处，苦也一处。
+春光轻轻抚着我们，
+风雨把我们洗了一遍。
+
+〔四〕
+你牵挂我一生要走的路，
+我为你得了好收成欢喜。
+啊，北大荒，我的北大荒，
+我把我的全部献给了你。
+
+〔五〕
+在你的果实里，有我的生命。
+在你的江河里，有我的血。
+啊——明天，哪怕我走了，
+我也愿长眠在你抱孩子一样的爱里！
+</code></pre>
+<p><strong>回读副歌</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>第一次出现</th>
+<th>最后一节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>里面</td>
+<td>我心底</td>
+<td>你的果实里，你的江河里</td>
+</tr>
+<tr>
+<td>爱</td>
+<td>从外面向我流进来</td>
+<td>你把我抱在里面</td>
+</tr>
+<tr>
+<td>我献出的全部</td>
+<td>副歌连唱两次</td>
+<td>生命，血，末了再说愿望</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-6">五 · 译解</h2>
+<h3 id="section-7">5.1　献出去，在你那里找到</h3>
+<p>副歌里人有一件事可以做。第五节，他可以停下来看。</p>
+<p><strong>献出去。</strong> <code>nā nā-wā nī hlạ:.</code> 我把我的全部献给了你。句首 <code>nā</code> 说是谁献，<code>nā-wā</code> 说献的是什么，再有 <code>nī</code> 说献给谁。两个对象都在，顺序不能换。最后的 <code>hlạ:</code> 带两层声音，调 6 是已经献出了，长音保留 <code>hlá:</code> 那份庄重和不止。</p>
+<p>说放到你那里，<code>hlə́</code>。放下以后，东西仍可能归我。<code>hlá</code> 赠，连归属一起交出。<code>hlá:</code> 献，给出去的是一生的事。把 <code>hlạ:</code> 唱短，就只剩赠过了。</p>
+<p><strong>在你那里找到。</strong> 处所放在前面，紧接着就能报出那里有什么。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>处所</th>
+<th>什么在那里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nī-pā-bə̄b-nəm</code> 在你的果实里</td>
+<td><code>nā-gāg</code> 我的生命</td>
+</tr>
+<tr>
+<td><code>nī-lə̄s-sə̄ŋ-nəm</code> 在你的江河里</td>
+<td><code>nā-lə̄ɣ</code> 我的血</td>
+</tr>
+</tbody>
+</table></div>
+<p>先是 <code>nā</code>、<code>nā</code>、<code>nī</code>，我把我的全部给你。如今两行都从 <code>nī</code> 起头，再回到 <code>nā</code>。读到这里，上两次的「全部」才一件一件有了名字。</p>
+<p>第四节还有一对相向的句子，<code>nī smə̄n iu nā-gāg-də̄x-xə̄p.</code> 你为我的命运忧心，<code>nā pə̄v iu nī-pā-bə̄b-ŋə̄n.</code> 我为你的丰收高兴。两行的 <code>iu</code> 都把原因放在后边，头一个词和末尾的领属正好交换了你我。</p>
+<p>若改用 <code>əi</code>，不安或欢喜的缘由就会被听成要去求的目的。歌里的好收成已经有了，正是它惹人高兴。</p>
+<h3 id="section-8">5.2　隔得很远，站得很近</h3>
+<p><code>hūn-xə̄p-θīh</code> 是歌里用惯了的北大荒。<code>hūn</code> 背后那一方，<code>xə̄p</code> 土，<code>θīh</code> 空旷处。把北地的远和开阔合成了一个名字。说方位有 <code>hūn-θīh</code> 北，普通一片荒地另有 <code>xrūh</code>。</p>
+<p>人走到原野上，发现那里有草、有收成，地名仍叫北大荒。眼前的“你”近得能看见，名字里还存着隔得远的那一眼。</p>
+<p>题名在地名的末尾挂 <code>-nəm</code>。后面的 <code>nə̄k-θeām</code> 是人的歌。叫名字时却把末一段 <code>θīh</code> 唤成 <code>θỉh</code>。唱歌的人肯把一处地方当作一个人来叫，这才有后面那个「你」。复唱的第二遍，连“我的”也一起喊出来。双引号标出整声呼唤的边界，唱的时候一口气叫完。</p>
+<h3 id="section-9">5.3 全篇只有一枚判据：第一眼</h3>
+<p>照译写规矩，判据默认零，原文明说了来路才挂。这首歌只有一处明说：「第一眼就<strong>看到</strong>了你」。所以全篇只有一枚 <code>-i:</code>（亲眼），挂在动词 <code>gạ</code> 上。</p>
+<p><code>gạ</code> 是 <code>gā</code>（观看）的完成形，《分级词典》：「看到了。……<code>gạ</code> 落的是注意力」。手册四 · 3 拿它作例：「<code>nā sə̀k gạ.</code> 我看见他了。这一眼落上去了，一次。」<strong>「第一眼就」的「就」，正是这一眼落上去了</strong>。</p>
+<p><code>tīt-nim-gā</code> 第一眼。先给「看」排一个序，取第一次。<code>-nim</code> 取序数，<code>tīs-nim-drāt</code> 第三步，也是这个读法。份额才用 <code>-nəm</code>，别把第一眼读作一份。</p>
+<p>第二行说爱涌进心底，唱的人没有另说「我亲身觉得」，就把 <code>-i:</code> 留在第一行。</p>
+<h3 id="section-10">5.4　三种「啊」，四处声音</h3>
+<p>听见第一声叫名以后，副歌的「啊」还会回来一次。全篇共四处，取三种声音。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>行</th>
+<th>原文</th>
+<th>形</th>
+<th>手册义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 · 4</td>
+<td>北大荒<strong>啊</strong>（呼喊）</td>
+<td><code>ʔâ!</code> ＋ 呼语</td>
+<td>叫喊形：碰见熟人那一声，「必接：零限定说的是『还没落在哪一个上』，那一格由紧跟的名字来填」</td>
+</tr>
+<tr>
+<td>二 · 7、四 · 15</td>
+<td><strong>啊</strong>，北大荒</td>
+<td><code>ʔā!</code></td>
+<td>万能的「啊」：什么都能叹，什么都叹不准</td>
+</tr>
+<tr>
+<td>五 · 19</td>
+<td>明朝<strong>啊</strong></td>
+<td><code>ʔā:!</code></td>
+<td>纯粹开放之叹：无方向，持续至气尽</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一声。</strong> 我先站定了，再喊。接着把北大荒当作眼前一个熟人，<code>ʔâ!</code> 后面赶紧跟上名字。词典的寒暄义到熟人为止，把山河当熟人招呼是这首歌的拟人。对读《冰糖葫芦》的苍山。</p>
+<p><strong>副歌。</strong> 两次 <code>ʔā!</code> 都在地名前独立成一声。头一声认出你来，这一声可以让整个身体松下来，再把名字唱两遍。</p>
+<p><strong>最后一声。</strong> <code>ʔā:!</code> 不中断地叹到这口气尽。叹词另成一声，不能唱到明天一半再塞进去。歌里这一声最长，放在了刚要说到死的地方。</p>
+<h3 id="section-11">5.5　你担心的一生，我口中的明天</h3>
+<p>前一节的 <code>gāg-də̄x-xə̄p</code> 命运，拆开是一生所走的路。若把道路取掉，<code>gāg</code> 便是下一节留在果实里的生命。旧译有 <code>nī-θəok</code>，胸口压着一件重物，却说不出里面有什么。这首歌已经知道忧心的是谁，为谁忧心。这里直说 <code>nī smə̄n</code>。</p>
+<p>到了第五节，唱的人自己把那一份牵挂说成了一个万一。</p>
+<blockquote>
+<p><code>gə́θ-ʃə̄ɣ nā də̄x əo,</code>　万一明天我走了，</p>
+</blockquote>
+<p>明朝读 <code>míngzhāo</code>，明天。<code>gə́θ-ʃə̄ɣ</code> 是接下来的那一日。<code>də̄x</code> 是离去，末行的长眠才把这一去说到底。</p>
+<p>「即使」落在前件末尾，后面还得听见「也要」。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>原文</th>
+<th>槽</th>
+<th>形</th>
+<th>手册义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>即使</td>
+<td>座架</td>
+<td><code>əo</code></td>
+<td>万一（【倘】）：对不确定的情况作假设</td>
+</tr>
+<tr>
+<td>也要</td>
+<td><code>dlí iə:</code></td>
+<td>想要，无论如何也愿意</td>
+<td>一件事会不会发生还不知道，这个心愿已经清楚</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>əo</code> 在前半之后提起一种可能。<code>iə:</code> 贴在后半的 <code>dlí</code> 上，说立下的心愿不改。若把 <code>dlí</code> 拿掉，听见的便少了那个「要」。</p>
+<h3 id="section-12">5.6 爱开头在我身上流，结尾在你身上抱</h3>
+<p>全篇三种「爱」，是同一个向量 <code>āi</code> 的三个形（手册一 · 8）：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>处</th>
+<th>形</th>
+<th>构成</th>
+<th>义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 · 2</td>
+<td><code>slāi</code></td>
+<td><code>s</code> 流线 ＋ <code>l</code> 液态</td>
+<td>流爱，不停止的爱</td>
+</tr>
+<tr>
+<td>一 · 4、二 · 5、二 · 6</td>
+<td><code>ʔāiʔ</code></td>
+<td>纯粹态</td>
+<td>爱：落到一个够得着、确指的存在上</td>
+</tr>
+<tr>
+<td>五 · 20</td>
+<td><code>nāim</code></td>
+<td><code>n</code> 指向人 ＋ <code>m</code> 包裹</td>
+<td>怀爱，抱着孩子时的那一种爱</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ɣə̄ɣ-slāi</code> 滚热而流动的爱。<code>nā-stā:-hə̄ɣ-nəm</code> 是我心底的去处。有了 <code>də́ŋ</code> 进，流进来的方向也能听见了。</p>
+<p><code>nā nī ʔāiʔ.</code> 在中间的 <code>nī</code> 上接沃野，接风姿，三行就唱出了从整体到细处的三次爱。爱的对象都在动词之前。</p>
+<p>说贴着胸口，可以用 <code>mīm</code> 胸。末句仍用 <code>nī-nāim-nəm</code>，在你抱孩子一般的爱里。开头那股爱流进我的身体，结尾这份爱从外面把我抱住。一个 <code>āi</code>，换了辅音，也换了主人。</p>
+<h3 id="section-13">5.7　水做的线</h3>
+<blockquote>
+<p><code>nī-lə̄s-sə̄ŋ-nəm nā-lə̄ɣ.</code>　在你的江河里，有我的血。</p>
+</blockquote>
+<p><code>lə̄s</code>（水）与 <code>lə̄ɣ</code>（血）同起首、同韵核，只差韵尾。主书第三章的辅音表：<code>l</code> 起首是「水／液体」；韵尾 <code>s</code> 是「光滑／流线」，韵尾 <code>ɣ</code> 是「内部温热」。<strong>水是流着的液，血是里头温热的液</strong>。原文说我的血在你的江河里，梦天语里两样东西本来就只隔一个音。</p>
+<p>一条河是水走出的一道线，<code>lə̄s-sə̄ŋ</code>。把中间的 <code>sə̄ŋ</code> 拿走，也能听见水和血的近音。留着它，水才有河道。</p>
+<h3 id="section-14">5.8　风雨两次</h3>
+<p><code>wə̄w tīm-tə̄ŋ</code>，年数已经有两位。几十年风风雨雨，没说是二十年还是五十年。《冰糖葫芦》里真减下来二十年，唱 <code>wə̄w tīm-tūk</code>。末尾一个是阶，一个是十。长横让人等一口气，再听见风，听见雨。</p>
+<p>第一次只报出风和雨。第二次让它们自己动手，<code>hə̄θ ʔəʔ lə̄p nā-və lə̣t.</code> 风雨把我们洗过了。若让人作主语也能说 <code>nā-və lə́t-hə̣.</code> 我们受过洗了。正文用主动，前一行是春光轻抚我们，后一行是风雨洗我们，两行手上的轻重不同。</p>
+<h3 id="section-15">5.9　展开来的是沃野</h3>
+<p>两句「爱你」中间的部分有长有短。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>原文</th>
+<th>译</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广阔的沃野</td>
+<td><code>nī-ŋə̄l-bāb-xə̄ŋ</code> 你宽广肥沃的原野</td>
+<td><code>bāb</code> 滋养，地能养人，<code>ŋə̄l</code> 把它向远处展开</td>
+</tr>
+<tr>
+<td>豪放的风姿（抽象）</td>
+<td><code>nī-gāer</code> 你的活美</td>
+<td>压缩：大词具身态 <code>gāer</code>，「有重量、会回响的美」。豪，落在有重量；放，落在会回响</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>və̄l-nəm bə̄l ʔəʔ māx.</code> 在一起的日子，有甜，有苦。甜在舌头上就能尝到。<code>māx</code> 的苦要尝上几十年才知道。<code>və̄l</code> 在这一行单独作「共」，让「我们在一起」落到一处。</p>
+<h3 id="section-16">5.10　写给一片土地</h3>
+<p>全盛期文学体。开头报自己亲眼看见，接着叫对方的名字。副歌许下献出一生的心愿，结尾只报那里有什么。没有给每一句补上见证，保留第一眼的分量。</p>
+<hr />
+<h2 id="section-17">六 · 增减与补注</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>原文</th>
+<th>译法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北大荒</td>
+<td>依旧名，未因说话人已经来到当地而换掉名字。</td>
+</tr>
+<tr>
+<td>第一眼</td>
+<td>序数加看，判据紧跟第一次看见的动作。</td>
+</tr>
+<tr>
+<td>涌</td>
+<td>热流进到心里。流动和去向分写，涌动的力度减轻了一些。</td>
+</tr>
+<tr>
+<td>豪放</td>
+<td>借重量和回响说一种开阔的美。</td>
+</tr>
+<tr>
+<td>几十年</td>
+<td>报量级，年数只说有两位。</td>
+</tr>
+<tr>
+<td>分享、经受</td>
+<td>两行让「我们」同站在受事的位置，让春光、风雨轮流做主语。</td>
+</tr>
+<tr>
+<td>怀抱、长眠</td>
+<td>取抱孩子一样的爱，把逝去的含意留到一声「长眠」。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-18">七 · 篇中用词</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>词形</th>
+<th>构成</th>
+<th>歌中所指</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hūn-xə̄p-θīh</code></td>
+<td>远处的北地和空旷处</td>
+<td>北大荒</td>
+</tr>
+<tr>
+<td><code>θə̄ŋ-xə̄ŋ</code></td>
+<td>草与原野</td>
+<td>草原</td>
+</tr>
+<tr>
+<td><code>bāb-xə̄ŋ</code></td>
+<td>滋养与原野</td>
+<td>沃野</td>
+</tr>
+<tr>
+<td><code>θə̄w-ʃi-ɣə̄ɣ</code></td>
+<td>春与亮光</td>
+<td>春光</td>
+</tr>
+<tr>
+<td><code>pā-bə̄b</code></td>
+<td>可食的结果</td>
+<td>果实、收成。加上 <code>ŋə̄n</code> 多，便是丰收</td>
+</tr>
+<tr>
+<td><code>srə̄s-mə̄s</code></td>
+<td>长与睡</td>
+<td>长眠，和活着时说「我困了」不同</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-19">八 · 校记</h2>
+<p><strong>复唱。</strong> 第二、四节末两行同词同序。<code>nā nā-wā nī hlạ:.</code> 共五个音节，前两声都是我，最后一声长。紧挨着的两个 <code>nā</code>，前一个是人，后一个是归属，不宜连成一个长音。</p>
+<p><strong>朗读与唱法。</strong> 去调以后，<code>gā</code> 与 <code>gạ</code> 同音，亲眼的 <code>-i:</code> 仍在。<code>θīh</code> 与 <code>θỉh</code> 同音，招呼靠前头的叹声。<code>hlá:</code> 与 <code>hlạ:</code> 同音，已经献出的那一层要靠最后一节补足。长短不随去调消失，献与赠仍须把长短唱出来。这里只据词句试读，未逐拍配谱。</p>
+<p><strong>旧译留声。</strong> 初译把「献」写成朝向，后来改成放下，再改到 <code>hlạ:</code>。保留最后这一层。歌里交付的东西归了你，唱歌的人给出的是一辈子。</p>
+<hr />
+<blockquote>
+<p>第一眼，我看见你。<br />我把我的全部献给了你。<br />再找我，在你的果实里，在你的江河里。</p>
+</blockquote>
+</article><a class="toplink" href="#content">回到页首 ↑</a></main></div>
+<script>(() => {
+  const header = document.querySelector('.header');
+  const fitHeader = () => document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+  fitHeader();
+  if (window.ResizeObserver) new ResizeObserver(fitHeader).observe(header);
+  const sidebar = document.querySelector('.sidebar');
+  const menu = document.querySelector('.menu');
+  const input = document.querySelector('#query');
+  const items = [...document.querySelectorAll('.toc a')];
+  const empty = document.querySelector('.empty');
+  const close = () => { sidebar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => {
+    const open = !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
+  });
+  for(const b of document.querySelectorAll('.more-refs')){
+    const rest=document.getElementById(b.getAttribute('aria-controls'));
+    function show(on){ rest.hidden=!on; b.hidden=false; b.setAttribute('aria-expanded',String(on)); b.textContent=on?'收起':'另 '+b.dataset.extra+' 字'; }
+    b.addEventListener('click',()=>show(rest.hidden)); show(false);
+  }
+  const normal=x=>x.normalize('NFC').toLowerCase().trim();
+  const asLong=x=>x.replace(/[ː：]/g,':').replace(/[.。!！?？]$/u,'');
+  const loose=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const pinPlain=x=>loose(x.normalize('NFD').replace(/u\u0308/g,'v'));
+  let pool;
+  function indexEntries(){return pool || (pool=items.map(a=>{
+    const key=normal(a.dataset.search||a.textContent), head=key.split(' ',1)[0];
+    const isHan=/^#u\d{4}$/.test(a.getAttribute('href')||'');
+    const pr=isHan?normal(a.textContent.split('　')[1]||'').split(' / '):[];
+    return {a,key,head,isHan,pr,pp:pr.map(pinPlain),row:a.classList.contains('entry'),folded:loose(key)};
+  }))}
+  function filterList(){
+    const raw=normal(input.value);
+    const q=/^[-a-zəʃθɣŋʔ'\u00c0-\u02af\u0300-\u036f\u1e00-\u1effː：:]+[.。!！?？]?$/u.test(raw) ? asLong(raw) : raw;
+    const u=loose(q), fold=q===u && /[a-zəʃθɣŋʔ]/.test(q);
+    const py=/^[a-zü]+$/.test(q)?pinPlain(q):null;
+    let count=0,best=null,bestRank=20;
+    for(const {a,key,head,isHan,pr,pp,row,folded} of indexEntries()){
+      let rank=10, form='';
+      if(!q){if(!row)rank=6}
+      else if(row && (q===head || isHan&&key.split(' ',3).slice(1).includes(q)))rank=0;
+      else if(a.dataset.long && (a.dataset.long===q||fold&&loose(a.dataset.long)===u)){rank=1;form='long'}
+      else if(a.dataset.code && (a.dataset.code===q||fold&&loose(a.dataset.code)===u)){rank=1;form='code'}
+      else if(isHan && (pr.includes(q)||py && pp.includes(py)))rank=1;
+      else if(row && (head.startsWith(q)||fold&&loose(head)===u))rank=2;
+      else if(key.includes(q))rank=row?3:5;
+      else if(fold&&folded.includes(u))rank=row?4:6;
+      const match=rank<10;
+      if(a.dataset.long)a.classList.toggle('length-hit',form==='long');
+      if(a.dataset.code)a.classList.toggle('code-hit',form==='code');
+      if(a.hidden===match)a.hidden=!match;
+      if(match){
+        count++;
+        if(a.style.order!==String(rank))a.style.order=String(rank);
+        if(rank<bestRank){bestRank=rank;best=a}
+      }
+    }
+    empty.hidden=!!count;
+    return best;
+  }
+  let tick;
+  input.addEventListener('input',()=>{
+    cancelAnimationFrame(tick);
+    tick=requestAnimationFrame(()=>{filterList();sidebar.scrollTop=0});
+  });
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){
+      const a=filterList();
+      if(a){e.preventDefault();a.click()}
+    }
+  });
+  if(input.value)filterList();
+  if (items.length>1000 && window.requestIdleCallback) window.requestIdleCallback(indexEntries);
+  sidebar.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('click', event => {
+    if (!sidebar.contains(event.target) && !menu.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sidebar.classList.contains('open')) { close(); menu.focus(); }
+  });
+  const revealHash = () => {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    for (let parent = target; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+  };
+  addEventListener('hashchange', revealHash);
+  document.addEventListener('click', e => {
+    const a=e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (a.hash===location.hash) revealHash();
+  });
+  revealHash();
+  const initialHash = location.hash;
+  let interacted = false;
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    addEventListener(event, () => { interacted = true; }, { once: true, passive: true });
+  }
+  // A webfont can move a distant chapter after the initial fragment scroll.
+  if (initialHash && document.fonts) document.fonts.ready.then(() => {
+    if (interacted || location.hash !== initialHash) return;
+    try { document.getElementById(decodeURIComponent(initialHash.slice(1)))?.scrollIntoView({block:'start'}); } catch {}
+  });
+})();
+</script>
+</body>
+</html>
