@@ -1,6 +1,7 @@
 # 陈文戈 · 网页作品
 主页：https://rcswex.github.io/
 
+- 未来汉语：2050年中文推演：`/chinese2050/`，独立仓库 [chinese2050](https://github.com/rcswex/chinese2050)
 - 字素编舞器 v2.2.0：`/choreographer/`
 - HEXCLOCK · 进制时钟：`/hexclock/`
 - PSACLOCK · 北落师门历：`/psaclock/`
