@@ -25,6 +25,60 @@ const WORDS=[
  show(0);
 })();
 
+/* 最小生成器，算式同《意识生成器》第 2 章：g=θ=2，L=4，r=1，只有第 1 轮的输入为 3 */
+(()=>{
+ const root=$('trial'),big=root.querySelector('.stage .cube'),state=root.querySelector('.state'),found=root.querySelector('.found');
+ const push=root.querySelector('.push'),write=root.querySelector('.write'),box=root.querySelector('.rounds');
+ const still=matchMedia('(prefers-reduced-motion:reduce)'),N=16,TURN=8;
+ const series=first=>{
+  let m=0,a=0;
+  return Array.from({length:N},(_,i)=>{
+   const v=(i?0:3)+2*m-a,d=(v>=2)-(v<=-2),was=m;
+   if(d&&(i||first))m=d;
+   a=Math.max(-4,Math.min(4,a+m));
+   return{d,m,turn:was!==0&&m!==was};
+  });
+ };
+ let keep=true,rows=series(keep),timer,seen=false;
+ const face=n=>n>0?'左下的面在前':'右上的面在前';
+ const tell=(r,i)=>r.turn?face(r.m)+'，自己翻过来的':!r.m?(r.d?'读到'+face(r.d)+'，没有写下':'读不出方向'):r.d?'读到'+face(r.m):'读不出方向，留着上次写下的';
+ const paint=(svg,r)=>{svg.dataset.m=r.m;svg.dataset.d=r.d;svg.classList.toggle('once',!r.m&&!!r.d)};
+ for(let i=0;i<N;i++){
+  const b=document.createElement('button'),c=big.cloneNode(true);b.type='button';
+  c.removeAttribute('role');c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');b.append(c,String(i+1));b.disabled=true;
+  b.onclick=()=>{clearTimeout(timer);seen=true;fill(N);at(i)};box.append(b);
+ }
+ const cells=[...box.children];
+ function at(i,live){
+  const r=rows[i];paint(big,r);
+  state.firstChild.textContent='第 '+(i+1)+' 轮';state.lastChild.textContent=tell(r,i);
+  cells.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  if(live&&r.turn&&!still.matches){big.classList.remove('flip');big.getBoundingClientRect();big.classList.add('flip')}
+ }
+ function fill(n){
+  cells.forEach((b,k)=>{
+   const on=k<n,r=on?rows[k]:{m:0,d:0};paint(b.firstChild,r);b.disabled=!on;
+   b.className=on?(r.turn?'turn':r.d||r.m?'done':''):'';
+   b.setAttribute('aria-label','第 '+(k+1)+' 轮'+(on?'，'+tell(r,k):''));
+  });
+ }
+ function end(){
+  found.textContent=keep?'第 5 轮没有任何输入，立方体自己翻了面。往后每 '+TURN+' 轮翻一次。':'第 1 轮读到了方向，没有写下。往后每一轮都读不出。';
+ }
+ function run(){
+  clearTimeout(timer);seen=true;rows=series(keep);found.textContent='';fill(0);
+  if(still.matches){fill(N);at(4);end();return}
+  let i=0;
+  const next=()=>{fill(i+1);at(i,true);const r=rows[i];if(++i<N)timer=setTimeout(next,r.turn?900:i<5?560:300);else end()};
+  next();
+ }
+ function label(){write.setAttribute('aria-pressed',keep);write.lastChild.textContent=keep?'写下':'不写'}
+ push.onclick=run;write.onclick=()=>{keep=!keep;label();run()};
+ label();paint(big,{m:0,d:0});state.firstChild.textContent='还没有推';state.lastChild.textContent='两种看法都行';fill(0);
+ /* 第一次滚到眼前时演一遍 */
+ if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(!seen)timer=setTimeout(run,500)}},{threshold:.6});o.observe(big)}
+})();
+
 /* 梦天语六调。词义据《梦天语词典》本条，调值据主书第三章：六调都从中平起步 */
 const TONES=[
 ['və̄s','平','命名','接合，把两样接上。',[3,3],123],
