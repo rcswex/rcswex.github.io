@@ -25,6 +25,39 @@ const WORDS=[
  show(0);
 })();
 
+/* 说句话给两个孩子听。字库与回话照录《未来汉语＋》体验网站，挑回话的办法也相同 */
+(()=>{
+ const BOTH='我你爱来的也年一了唱月还花儿听是梦吗得在知春声呀不如时歌见岁记忘有问谁名说里字生君明今青又给日候白人都风千去早初相想昨么天她道衣轻开晚这要那心多好等影何过归呢音答会每点回们夜上亦枝到雨真可落长啊再唤就盈着愿玉未暖之冬梨为没起与样乐前中闻姊间久远已秋曾叶头同几妹吧十个此发买像喜老女识故丝及水雪光娘思写更留下家很以欢疼只后红流看新朵似念成两手尽万无若少犹小而吹离兮望世云寸汝啦句亲走能寻身空最吾星第从叫灯总处别随耳戏金哪百三余亮恋当深信霜学美意穿迟待让萤夕舟自朝酒冷山所共二醉次飞原做然太边微于返清怎越色四满照谢片完寒忆卖甚出许夏入欲尘杯者曲子依笑情诗荷弦桃才经将旧香侯教七泪戴响宵言窗页蝶华至汉潮寂永蓝寄铃够期醒珠树什童告价路烟草他直碎慢方睡重嘛换诉地复怕行分带和怀刻黄喊姐皆木桥搬盏门把住袖火面终魂昔绣江轮遍逢半觉双呼滴话敢眼幸季先午琴纸吻债';
+ const KIDS=[
+  [BOTH+'猫',["我有名字，有生日，有三百＊十四个字。","走了吗？我还想看。","那个不是猫的，叫什么？","一个人在上面，不走。","不像呀。","两个，两个，还有一个。","两个，两个，还有一个。为什么这个一个人住？","我＊了三个。还有四个呢？","吗吗：","够了吗？","你们说的时候，和我写的不一样吗？","那就一样了。","好看，青青的。","把夜给我。","是夜的。","你说来。","你说来，你不来，你的话还在这里。","你笑了三个，第二个很长。","他从哪里来的，有那个？","你为什么写这个字？","我只看见＊＊。","那你还来看我吗？","你说的话，我还听得到吗？","你只什么？","他在等。","等你。","过手，过手，过手。","魂，我睡了。","她是谁？","她没有名字吗？","他不走。","你！","你说了吗？","你今天说话了吗？","不会。","你说再会，我不会再会。你明天来。","是你的。","你的眼，没了。","你看不见了，是我。","你说我什么？我听不见中间的那个。","又没有了。","你问衣。","他说：“没要，没要。”","你不走吧？","那你＊呀。","你去哪里？？","你去哪里？","姐姐今天不人。","她想睡觉。","在。","月亮怎么了？","是什么？叫了三次。","是月。","我说下雨了。","那就更是了。","你回来了。","冷不冷？","……你去哪了？","我会走。","你去哪里了？","老人不好吗？你又回来了。","我也去。我先去做你，看看，再回来。","把你的＊给我看看。","我不看，我有他就好。","我是有人生的。","三百多个。","铃铃。","一个＊。他走过去，那个人就叫了。","好听。有很多星。"],/什么|呢？/],
+  [BOTH+'俊狗宇宙银河系阳球恒卫彗陨石土海王冥黑洞团座航船箭射舱站机器员队基号载零五六八九倒数计升降登陆准备动转绕飘撞爆冲推按关停进修找救旋坐引力质量电磁波热温氧气压燃料镜图线拍报收接控测探指令对大高低快近速度公亿倍米级层颗圈圆暗外内东西南北左右轨环极服帽背包用它跑玩怪些比',["它跑得快，我找不到它。","那个不是狗的，在你家。","这个是黑的。","是热的。","还想要。","那天我不能来。","第二个我想了一下。","这是我的名字。","你叫我的时候，是对的。","明天我什么字都有了。","来。","我只用你有的字。","＊，＊＊＊＊，＊＊＊木，＊＊＊，＊＊色。","是木。","哪里有狗？","再会。","什么不会？","不是狗的，不是狗的，在船上。","有两个月。","是狗。","那是不是狗的。","天落泪了。","天有话说。","＊是什么？他们说，在天上。","上面的人。","他有几个字？","你看不见。","……不是一样吗？"],/什么|？/]
+ ];
+ const ASK=['你喜欢猫还是狗？','明天我去看你','妈妈我饿了','火箭飞走了'];
+ const root=$('hear'),form=root.querySelector('form'),inp=form.querySelector('input'),box=root.querySelector('.words'),ears=[...root.querySelectorAll('.ear')],HAN=/\p{Script=Han}/u,last=[];
+ const reply=(k,s)=>{
+  const [tab,lines,other]=KIDS[k],have=[...new Set(s)].filter(c=>HAN.test(c)&&tab.includes(c)&&!'的了是我你不在有'.includes(c));
+  let best=[],top=0;
+  for(const l of lines){const p=have.filter(c=>l.includes(c)).length/Math.sqrt([...l].length+4);if(p>top+1e-9){top=p;best=[l]}else if(p&&Math.abs(p-top)<1e-9)best.push(l)}
+  if(!best.length)best=lines.filter(l=>other.test(l));
+  const pool=best.filter(l=>l!==last[k]),from=pool.length?pool:best;
+  return last[k]=from[Math.random()*from.length|0];
+ };
+ let seen=false;
+ const hear=first=>{
+  const s=inp.value.trim();if(!s)return;seen=true;
+  ears.forEach((ear,k)=>{
+   const p=ear.querySelector('.heard');let n=0;
+   p.replaceChildren(...[...s].map(c=>{if(!HAN.test(c)||KIDS[k][0].includes(c))return c;const e=document.createElement('s');e.textContent='＊';e.style.animationDelay=n++*90+'ms';return e}));
+   p.classList.toggle('long',[...s].length>8);ear.querySelector('.said').textContent=first===true?last[k]=ear.querySelector('.said').textContent:reply(k,s);
+  });
+  [...box.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===s));
+ };
+ ASK.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{inp.value=t;hear()};box.append(b)});
+ form.onsubmit=e=>{e.preventDefault();hear()};box.firstChild.setAttribute('aria-pressed',true);
+ /* 第一次滚到眼前，星再落一遍 */
+ if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(!seen&&inp.value===ASK[0])hear(true)}},{threshold:.6});o.observe(ears[0])}
+})();
+
 /* 最小生成器，算式同《意识生成器》第 2 章：g=θ=2，L=4，r=1，只有第 1 轮的输入为 3 */
 (()=>{
  const root=$('trial'),big=root.querySelector('.stage .cube'),state=root.querySelector('.state'),found=root.querySelector('.found');
